@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+	<!-- System solar output, and gamestart station count adjustments -->
+	<!-- Adding *factionlogic="false"* variable to *area* will prevent the AI factions from claiming it by normal means -->
+	<replace sel="/defaults/dataset[@macro='swi_clustercelesta_macro']/properties/area">
+		<area sunlight="4.75" economy="1" security="1"/>
+	</replace>
+	
+	<replace sel="/defaults/dataset[@macro='swi_clusterkalee_macro']/properties/area">
+		<area sunlight="4.75" economy="1" security="1"/>
+	</replace>
+	
+	<replace sel="/defaults/dataset[@macro='swi_clusterringomoon_macro']/properties/area/@sunlight">1.5</replace>
+	<replace sel="/defaults/dataset[@macro='swi_clusterringomoon_macro']/properties/area/@economy">1</replace>
+	
+	<replace sel="/defaults/dataset[@macro='swi_clusterhuk_macro']/properties/area/@sunlight">0.5</replace>
+	<replace sel="/defaults/dataset[@macro='swi_clusterhuk_macro']/properties/area/@economy">1</replace>
+	
+	<replace sel="/defaults/dataset[@macro='swi_clusterur1_macro']/properties/area/@sunlight">0.25</replace>
+	<replace sel="/defaults/dataset[@macro='swi_clusterur1_macro']/properties/area/@economy">1</replace>
+	
+	<replace sel="/defaults/dataset[@macro='swi_clusterur2_macro']/properties/area/@sunlight">1</replace>
+	<replace sel="/defaults/dataset[@macro='swi_clusterur2_macro']/properties/area/@economy">1</replace>
+	
+	<replace sel="/defaults/dataset[@macro='swi_clusterur3_macro']/properties/area/@sunlight">2.5</replace>
+	<replace sel="/defaults/dataset[@macro='swi_clusterur3_macro']/properties/area/@economy">1</replace>
+</diff>

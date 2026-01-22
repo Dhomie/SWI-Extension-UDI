@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diff>
+	<add sel="/language">
+		<page id="7112015" voice="no">
+			<t id="1">SWI Galaxy Extension UI Options</t>
+			<t id="2">Set factions the UDI can build for, or order from</t>
+			<t id="3">Corporate Sector Authority</t>
+			<t id="4">General Ship Licence</t>
+			<t id="5">General Equipment Licence</t>
+			<t id="6">Federal Military Ship Licence</t>
+			<t id="7">Federal Military Equipment Licence</t>
+			<t id="8">Federal Warship Licence</t>
+			<t id="9">Federal Capital Equipment Licence</t>
+			<t id="10">Enable/Disable CSA-from-UDI licence productions</t>
+			<t id="11">Enable/Disable UDI-Kamino shared licence productions </t>
+			<t id="12">Logistics</t>
+			<t id="13">Station Logistics</t>
+			<t id="14">Station Miner</t>
+			<t id="15">Universal Defense Initiative</t>
+			<t id="16">UDI</t>
+			<t id="17">A relative small, but powerful federation of unknown origins, the UDI appears to be fighting against all form of crises of sentient life, such as the Xenon, and the emerging new Sith Empire. They aren't hostile to most factions, however they don't tolerate criminals elements.</t>
+			<t id="18">DUMMY</t>
+			<t id="19">DUMMY</t>
+			<t id="20">DUMMY</t>
+			<t id="21">DUMMY</t>
+			<t id="22">DUMMY</t>
+			<t id="23">DUMMY</t>
+			<t id="24">DUMMY</t>
+			<t id="25">DUMMY</t>
+			<t id="26">DUMMY</t>
+			<t id="27">DUMMY</t>
+			<t id="28">Federation Volunteer</t>
+			<t id="29">Federation Ally</t>
+			<t id="30">Federation Protector</t>
+			<t id="31">Hero of the Federation</t>
+			<t id="32">You've become an invaluable part of the Federation, which has given you a massive all-transaction discount.</t>
+			<t id="33">Federal Trade Subscription</t>
+			<t id="34">Federal Basic Module Licence</t>
+			<t id="35">Federal Intermediate Module Licence</t>
+			<t id="36">Federal Advanced Module Licence</t>
+			<t id="37">Federal Military Ship Production Licence</t>
+			<t id="38">Federal Warship Production Licence</t>
+			<t id="39">Homeland Guard</t>
+			<t id="40">Task Force</t>
+			<t id="41">Expedition</t>
+			<t id="42">Escort</t>
+		</page>
+	</add>
+</diff>

@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diff>
+	<!-- Handle Terran modules reintroduced for this mod -->
+	<add sel="/modules">
+		<!-- IEP Habitation Modules -->
+		<module id="hab_initiative" group="hab_initiative">
+			<category tags="[habitation, module]" race="[argon, imperial]" faction="[initiative]" />
+		</module>
+		
+		<!-- IEP Defense Modules -->
+		<module id="defence_initiative" group="defence_initiative">
+			<category tags="[defence, module]" race="[argon, imperial]" faction="[initiative]" />
+		</module>
+	</add>
+
+	<add sel="//module[@id='build_imp_SWM']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='equip_imp_SWM']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='stor_imp']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='dockarea_imp']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='pier_base_imp']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='conn_imp']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_imp_claytronics']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_imp_energycells']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_imp_foodrations']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_imp_hullparts']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_imp_meat']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_imp_medicalsupplies']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_imp_wheat']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<!-- Newly introduced Ship Supplies production module -->
+	<add sel="//module[@id='prod_imp_shipsupplies']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_energycells']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_graphene']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_microchips']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_superfluidcoolant']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_plasmaconductors']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_quantumtubes']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_refinedmetals']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_siliconwafers']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_spices']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='prod_gen_water']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='processing_hutt_scrap']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='processing_gen']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='recycling_gen']/category">
+		<extension faction="[initiative]" />
+	</add>
+	<add sel="//module[@id='welfare_gen']/category">
+		<extension faction="[initiative]" />
+	</add>
+</diff>

@@ -1,0 +1,232 @@
+<diff>
+    <add sel="/ships">
+	<!-- UDI -->
+		<!-- S -->
+		<ship id="initiative_s_fighters" group="initiative_s_fighters">
+            <category tags="[fighter, military, mission]" faction="[initiative]" size="ship_s" />
+            <pilot>
+                <select faction="initiative" tags="fighterpilot" />
+            </pilot>
+            <drop ref="ship_small_military"/>
+			<people ref="initiative_veteran_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk3" />
+			</equipmentmods>
+        </ship>
+		
+		<ship id="initiative_s_fighters_police" group="initiative_s_fighters_police">
+            <category tags="[military, police, tied]" faction="[initiative]" size="ship_s" />
+            <pilot>
+                <select faction="initiative" tags="fighterpilot" />
+            </pilot>
+            <drop ref="ship_small_military"/>
+			<people ref="initiative_veteran_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk3" />
+				<engine ware="mod_engine_rotationthrust_01_mk3" />
+			</equipmentmods>
+        </ship>
+		
+		<!-- M -->
+		<ship id="initiative_m_general" group="initiative_m_general">
+            <category tags="[corvette, military, mission]" faction="[initiative]" size="ship_m" />
+            <pilot>
+                <select faction="initiative" tags="fighterpilot" />
+            </pilot>
+            <drop ref="ship_medium_military"/>
+			<people ref="initiative_veteran_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk3" />
+				<engine ware="mod_engine_rotationthrust_01_mk3" />
+			</equipmentmods>
+        </ship>
+		
+		<!-- L variants -->
+		<ship id="initiative_l_command" group="initiative_l_command">
+			<category tags="[large_command, military, mission]" faction="[initiative]" size="ship_l"/>
+			<pilot>
+				<select faction="initiative" tags="fighterpilot"/>
+			</pilot>
+			<drop ref="ship_large_military"/>
+			<people ref="initiative_veteran_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk2" />
+			</equipmentmods>
+		</ship>
+		
+		<ship id="initiative_l_general" group="initiative_l_general">
+			<category tags="[military, large_general, mission]" faction="[initiative]" size="ship_l"/>
+			<pilot>
+				<select faction="initiative" tags="fighterpilot"/>
+			</pilot>
+			<drop ref="ship_large_military"/>
+			<people ref="initiative_veteran_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk2" />
+			</equipmentmods>
+		</ship>
+		
+		<ship id="initiative_l_escorts" group="initiative_l_escorts">
+			<category tags="[military, large_escort, mission]" faction="[initiative]" size="ship_l"/>
+			<pilot>
+				<select faction="initiative" tags="fighterpilot"/>
+			</pilot>
+			<drop ref="ship_large_military"/>
+			<people ref="initiative_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk2" />
+			</equipmentmods>
+		</ship>
+		
+		<!-- XL -->
+		<ship id="initiative_xl_general" group="initiative_xl_general">
+			<category tags="[military, mission, flagship, battleship]" faction="[initiative]" size="ship_xl"/>
+			<pilot>
+				<select faction="initiative" tags="fighterpilot"/>
+			</pilot>
+			<drop ref="ship_large_military"/>
+			<people ref="initiative_elite_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk2" />
+				<engine ware="mod_engine_rotationthrust_01_mk3" />
+			</equipmentmods>
+		</ship>
+		
+		<ship id="initiative_xl_carrier" group="initiative_xl_carrier">
+			<category tags="[military, mission, flagship, carrier]" faction="[initiative]" size="ship_xl"/>
+			<pilot>
+				<select faction="initiative" tags="fighterpilot"/>
+			</pilot>
+			<drop ref="ship_large_military"/>
+			<people ref="initiative_elite_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk2" />
+				<engine ware="mod_engine_rotationthrust_01_mk3" />
+			</equipmentmods>
+		</ship>
+		
+		<ship id="initiative_xl_resupply" group="initiative_xl_resupply">
+			<category tags="[military, mission, resupplier]" faction="[initiative]" size="ship_xl"/>
+			<pilot>
+				<select faction="initiative" tags="fighterpilot"/>
+			</pilot>
+			<drop ref="ship_large_military"/>
+			<people ref="initiative_military_crew"/>
+			<equipmentmods>
+				<shield ware="mod_shield_capacity_01_mk2" />
+				<ship ware="mod_ship_mass_01_mk2" />
+				<engine ware="mod_engine_rotationthrust_01_mk3" />
+			</equipmentmods>
+		</ship>
+		
+	<!-- Non-combat ships -->
+      <ship id="initiative_builder_l" group="civilian_builder_l">
+        <category tags="[builder, mission]" faction="initiative" size="ship_l" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <drop ref="ship_large_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+
+      <ship id="initiative_trader_container_l" group="initiative_trader_container_l">
+        <category tags="[trader, container, mission]" faction="initiative" size="ship_l" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="all_container" />
+        <drop ref="ship_large_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+
+      <ship id="initiative_trader_container_m" group="initiative_trader_container_m">
+        <category tags="[trader, container, mission]" faction="initiative" size="ship_m" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="all_container" />
+        <drop ref="ship_medium_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+
+      <ship id="initiative_trader_container_s" group="initiative_trader_container_s">
+        <category tags="[trader, container, mission]" faction="initiative" size="ship_s" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="all_container" />
+        <drop ref="ship_small_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+
+      <ship id="initiative_miner_solid_l" group="initiative_miner_solid_l">
+        <category tags="[miner, solid, mission]" faction="initiative" size="ship_l" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="minerals" />
+        <drop ref="ship_large_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+
+      <ship id="initiative_miner_liquid_l" group="initiative_miner_liquid_l">
+        <category tags="[miner, liquid, mission]" faction="initiative" size="ship_l" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="gases" />
+        <drop ref="ship_large_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+
+      <ship id="initiative_miner_solid_m" group="initiative_miner_solid_m">
+        <category tags="[miner, solid, mission]" faction="initiative" size="ship_m" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="minerals" />
+        <drop ref="ship_medium_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+
+      <ship id="initiative_miner_liquid_m" group="initiative_miner_liquid_m">
+        <category tags="[miner, liquid, mission]" faction="initiative" size="ship_m" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="gases" />
+        <drop ref="ship_medium_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+	  
+	  <!-- CYC Scrapper is only used by the Hutt Cartel, the ship group only contains that ship, so no need to create a Rogue Imperial specific one-->
+	  <ship id="initiative_scrapper_l" group="huttcartel_scrapper">
+        <category tags="[compactor, mission]" faction="initiative" size="ship_l" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <basket basket="all_container"/>
+        <drop ref="ship_large_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+	  
+	  <!-- TUG Scrapper is used as a universal civilian ship, the ship group only contains that ship, so no need to create a Rogue Imperial specific one-->
+	  <ship id="initiative_scavanger_s" group="civilian_scavanger_s">
+        <category tags="[tug, mission]" faction="initiative" size="ship_s" />
+        <pilot>
+          <select faction="initiative" tags="traderpilot" />
+        </pilot>
+        <drop ref="ship_small_civilian" />
+        <people ref="initiative_freighter_crew" />
+      </ship>
+	  
+    </add>
+</diff>

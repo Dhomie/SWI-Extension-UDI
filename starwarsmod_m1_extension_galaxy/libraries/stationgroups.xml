@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diff>
+	<add sel="//groups">
+		<group name="defence_initiative">
+			<select constructionplan="initiative_defence"/>
+		</group>
+		<group name="shipyard_initiative">
+			<select constructionplan="initiative_shipyard_small"/>
+		</group>
+		<group name="wharf_initiative">
+			<select constructionplan="initiative_wharf"/>
+		</group>
+		<group name="equipmentdock_initiative">
+			<select constructionplan="initiative_equipmentdock"/>
+		</group>
+		<group name="initiative_hullparts_plant">
+			<select constructionplan="initiative_hullparts_plant"/>
+		</group>
+		<group name="initiative_claytronics_plant">
+			<select constructionplan="initiative_claytronics_plant"/>
+		</group>
+	</add>
+</diff>

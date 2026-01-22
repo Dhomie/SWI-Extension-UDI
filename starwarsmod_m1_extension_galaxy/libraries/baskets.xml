@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+	<!-- See description -->
+	<add sel="/baskets">
+		<basket id="initiative_all_container" name="UDI Freighter wares" description="All transportable wares meant for Closed Loop economy">
+			<wares>
+				<!-- Ship Supplies, essential for M+ ship production -->
+				<ware ware="shipsupplies" />
+				<!-- Hullplates, Claytronics, and Energy Cells, the 3 core wares of Closed Loop -->
+				<ware ware="claytronics" />
+				<ware ware="hullparts" />
+				<ware ware="energycells" />
+				<!-- Semi-advanced wares required for Claytronics -->
+				<ware ware="microchips" />
+				<ware ware="plasmaconductors" />
+				<ware ware="quantumtubes" />
+				<ware ware="superfluidcoolant" />
+				<!-- Refined wares required for some of the above -->
+				<ware ware="graphene" />
+				<ware ware="refinedmetals" />
+				<ware ware="siliconwafers" />
+				<!-- Workforce consumables -->
+				<ware ware="medicalsupplies" />
+				<ware ware="foodrations" />
+				<!-- Required wares for workforce consumables -->
+				<ware ware="meat" />
+				<ware ware="spices" />
+				<ware ware="wheat" />
+				<ware ware="water" />
+			</wares>
+		</basket>
+	</add>
+</diff>

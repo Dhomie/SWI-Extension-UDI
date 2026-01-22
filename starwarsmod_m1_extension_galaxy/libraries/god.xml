@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+	<!-- Add pre-spawned stations -->
+	<add sel="//god/stations">
+	<!-- UDI -->
+
+		<station id="initiative_hullparts_plant_01" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="sector" macro="swi_clustercelesta_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[hullparts_plant]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_claytronics_plant_01" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="sector" macro="swi_clusterkalee_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[claytronics_plant]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+
+		<station id="initiative_shipyard_01" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+		  <location class="zone" macro="swi_zone001_clustercelesta_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[shipyard]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_shipyard_02" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+		  <location class="zone" macro="swi_zone001_clusterkalee_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[shipyard]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_wharf_01" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="zone" macro="swi_zone001_clustercelesta_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[wharf]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_wharf_02" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="zone" macro="swi_zone001_clusterkalee_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[wharf]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_defence_01" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="sector" macro="swi_clusterringomoon_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[defence]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_defence_02" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="sector" macro="swi_clustercelesta_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[defence]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_defence_03" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="sector" macro="swi_clusterkalee_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[defence]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_defence_04" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="sector" macro="swi_clusterhuk_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[defence]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_defence_05" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+          <location class="sector" macro="swi_clusterur1_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[defence]" />
+			<loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+		<station id="initiative_equipmentdock_01" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="1" zone="1" />
+          </quotas>
+		  <location class="zone" macro="swi_zone001_clusterur2_sector001_macro" matchextension="false" />
+          <station>
+            <select faction="initiative" tags="[equipmentdock]" />
+            <loadout>
+              <level exact="1.0" />
+            </loadout>
+          </station>
+        </station>
+		
+	</add>
+	
+	<!-- Add dynamic stations for spawning (AKA begin the economy) -->
+	<add sel="//god/products">
+		<!-- UDI self-sustaining Closed Loop economy -->
+		<product id="initiative_shipsupplies" ware="shipsupplies" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="10" sector="2"/>
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.2" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="shipsupplies" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_foodrations" ware="foodrations" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="25" sector="5" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="foodrations" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_claytronics" ware="claytronics" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="30" sector="6" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="claytronics" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_energycells" ware="energycells" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="36" sector="6" />
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+            <sunlight min="2.0" max="8.0" />
+          </location>
+          <module>
+            <select ware="energycells" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_graphene" ware="graphene" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="15" sector="5"/> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <region ware="methane" />
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="graphene" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_hullparts" ware="hullparts" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="36" sector="6" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="hullparts" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_medicalsupplies" ware="medicalsupplies" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="25" sector="5" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="medicalsupplies" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_microchips" ware="microchips" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="25" sector="5" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="microchips" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_plasmaconductors" ware="plasmaconductors" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="20" sector ="4" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="plasmaconductors" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_quantumtubes" ware="quantumtubes" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="25" sector="5"/> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="quantumtubes" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_refinedmetals" ware="refinedmetals" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="40" sector="8" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <region ware="ore" />
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="refinedmetals" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_siliconwafers" ware="siliconwafers" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="32" sector="8" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <region ware="silicon" />
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="siliconwafers" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_spices" ware="spices" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="18" sector="3" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="spices" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_superfluidcoolant" ware="superfluidcoolant" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="15" sector="3"/> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <region ware="helium" />
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="superfluidcoolant" faction="initiative" />
+          </module>
+        </product>
+		
+        <product id="initiative_water" ware="water" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="15" sector="5" /> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+			<region ware="ice" />
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="water" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_wheat" ware="wheat" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="18" sector="3"/> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="wheat" faction="initiative" />
+          </module>
+        </product>
+
+        <product id="initiative_meat" ware="meat" race="argon" owner="initiative" type="factory">
+          <quotas>
+            <quota galaxy="18" sector="3"/> 
+          </quotas>
+          <location class="galaxy" macro="swi_galaxy_macro" faction="[initiative]" relation="self" comparison="exact" matchextension="false">
+            <economy min="0.1" max="1.0" maxbound="true" />
+          </location>
+          <module>
+            <select ware="meat" faction="initiative" />
+          </module>
+        </product>
+	</add>
+</diff>

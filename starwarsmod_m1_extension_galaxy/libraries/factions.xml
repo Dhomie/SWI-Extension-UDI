@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+	<!--
+	Default Relation Ranges:
+	  self:          1.0  to  1.0
+	  ally:          0.5  to  1.0
+	  member:        0.1  to  1.0
+	  friend:        0.01 to  1.0
+	  neutral:      -0.01 to  0.01
+	  enemy:        -1.0  to -0.01
+	  killmilitary: -1.0  to -0.1
+	  kill:         -1.0  to -0.32
+	  nemesis:      -1.0  to -1.0
+
+	UI value mapping (analogously for negative values):
+	  1.0       = 30
+	  0.5       = 27
+	  0.32      = 25
+	  0.1       = 20 
+	  0.032     = 15
+	  0.01      = 10
+	  0.0032    = 5
+
+	  -0.01 to -0.099999 - factions do not trade
+	  -0.1 - start to capture territory of one another
+
+	These values are fixed. Between them, logarithmic interpolation is used. Approximate formulas:
+	  uivalue = 10 * log10(relation * 1000)
+	  relation = 10^(uivalue / 10) / 1000
+	Between -0.0032 and +0.0032 (UI -5...+5) linear interpolation is used, and 0.00064 equates to one UI value step.
+
+	Note: Relations defined here apply only to gamestart. Relations may change through gameplay and/or plot.
+	-->
+	<add sel="/factions">
+	<!-- Universal Defense Initiative (AKA "Federation")-->
+	<!-- Similarities to the Terrans are intended -->
+		<faction id="initiative" name="{7112015,15}" description="{7112015,17}" shortname="{7112015,16}" active="1" primaryrace="argon" policefaction="initiative" behaviourset="default" known="1" tags="claimspace economic police protective watchdoguser privateloadout publicloadout privateship publicship">
+			<buildrules method="closedloop" />
+			<color r="180" g="240" b="250" />
+			<icon active="faction_terran" inactive="faction_terran" banner="diplomacy_banner_terran"/>
+			<licences>
+				<licence type="ceremonyally" name="{7112015,29}" minrelation="0.1" price="0" />
+				<licence type="ceremonyfriend" name="{7112015,28}" minrelation="0.01" price="0" />
+				<licence type="capitalequipment" name="{7112015,9}" icon="bse_star" minrelation="0.1" precursor="ceremonyally" price="0" />
+				<licence type="capitalship" name="{7112015,8}" icon="bse_star" minrelation="0.1" precursor="ceremonyally" price="0" />
+				<licence type="generaluseequipment" name="{7112015,5}" minrelation="-0.01" price="0" />
+				<licence type="generaluseship" name="{7112015,4}" minrelation="-0.01" price="0" />
+				<licence type="militaryequipment" name="{7112015,7}" icon="bse_star" minrelation="0.01" precursor="ceremonyfriend" price="0" />
+				<licence type="militaryship" name="{7112015,6}" icon="bse_star" minrelation="0.01" precursor="ceremonyfriend" price="0" />
+				<licence type="tradesubscription" name="{7112015,33}" minrelation="0.1" price="0" precursor="ceremonyfriend" />
+				<licence type="police" name="{7112015,30}" minrelation="0.01" price="0" maxlegalscan="2" precursor="ceremonyfriend" />
+				<licence type="shipsalecontract" name="{7112015,31}" description="{7112015,32}" minrelation="0.1" precursor="ceremonyally" price="0" />
+				
+				<licence type="station_gen_basic" name="{7112015,34}" minrelation="-0.01" price="0" />
+				<licence type="station_gen_intermediate" name="{7112015,35}" minrelation="0.01" />
+				<licence type="station_gen_advanced" name="{7112015,36}" minrelation="0.1" precursor="ceremonyally" price="0" />
+				<licence type="station_equip_sm" name="{7112015,37}" minrelation="0.1" precursor="ceremonyally" price="0" />
+				<licence type="station_equip_lxl" name="{7112015,38}" minrelation="0.1" precursor="ceremonyally" price="0" />
+
+			</licences>
+			<relations>
+				<relation faction="criminal" relation="-0.5" />
+				<relation faction="khaak" relation="-1" />
+				<relation faction="xenon" relation="-1" />
+				<relation faction="sith" relation="-1" />
+				<relation faction="player" relation="0.0032" />
+
+				<relation faction="galempire" relation="0.0032" />
+				<relation faction="ascendancy" relation="0.0032" />
+				<relation faction="newrepublic" relation="0.0032" />
+				<relation faction="rebelalliance" relation="0.0032" />
+				<relation faction="corporate" relation="0.0032" />
+				<relation faction="huttcartel" relation="0.0032" />
+				<relation faction="commerceguild" relation="0.0032" />
+				<relation faction="mandodw" relation="0.0032" />
+				<relation faction="anoat" relation="0.0032" />
+
+				<relation faction="corellia" relation="0.0032" />
+				<relation faction="sienar" relation="0.0032" />
+				<relation faction="hoersh" relation="0.0032" />
+				<relation faction="rendili" relation="0.0032" />
+				<relation faction="incom" relation="0.0032" />
+				<relation faction="transgalmeg" relation="0.0032" />
+				<relation faction="moncal" relation="0.0032" />
+				<relation faction="twinsuns" relation="0.0032" />
+				<relation faction="baobab" relation="0.0032" />
+				<relation faction="tradefederation" relation="0.0032" />
+				<relation faction="tagge" relation="0.0032" />
+				<relation faction="bankingclan" relation="0.0032" />
+				<relation faction="bountyhunters" relation="0.0032" />
+				<relation faction="miningguild" relation="0.0032" />
+
+				<relation faction="naboo" relation="0.032" />
+				<relation faction="hapes" relation="0.032" />
+				<relation faction="kamino" relation="0.032" />
+				<relation faction="kuat" relation="0.032" />
+				
+				<relation faction="blacksun" relation="-1" />
+				<relation faction="huttpirates" relation="-1" />
+				<relation faction="mandoraiders" relation="-1" />
+				<relation faction="valarian" relation="-1" />
+			</relations>
+		</faction>
+	</add>
+	
+	<add sel="/factions/faction[@id='criminal']/relations">
+		<relation faction="initiative" relation="-0.5" />
+	</add>
+	<add sel="/factions/faction[@id='khaak']/relations">
+		<relation faction="initiative" relation="-1" />
+	</add>
+	<add sel="/factions/faction[@id='xenon']/relations">
+		<relation faction="initiative" relation="-1" />
+	</add>
+	<add sel="/factions/faction[@id='player']/relations">
+		<relation faction="initiative" relation="0.001" />
+	</add>
+	<add sel="/factions/faction[@id='galempire']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='ascendancy']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='newrepublic']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='rebelalliance']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='commerceguild']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='corporate']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='mandodw']/relations">
+		<relation faction="initiative" relation="-0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='anoat']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='huttcartel']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='miningguild']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='sith']/relations">
+		<relation faction="initiative" relation="-1" />
+	</add>
+	<add sel="/factions/faction[@id='blacksun']/relations">
+		<relation faction="initiative" relation="-1" />
+	</add>
+	<add sel="/factions/faction[@id='huttpirates']/relations">
+		<relation faction="initiative" relation="-0.32" />
+	</add>
+	<add sel="/factions/faction[@id='mandoraiders']/relations">
+		<relation faction="initiative" relation="-0.32" />
+	</add>
+	<add sel="/factions/faction[@id='valarian']/relations">
+		<relation faction="initiative" relation="-0.32" />	<!-- The VLS is allied with the CSA, and the IEP attacking them triggers CSA, so I'm setting them the neutral-ish -->
+	</add>
+	<add sel="/factions/faction[@id='moncal']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='naboo']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='kuat']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	<add sel="/factions/faction[@id='hapes']/relations">
+		<relation faction="initiative" relation="0.0032" />
+	</add>
+	
+<!-- Licenses -->
+	<add sel="/factions/faction[@id='player']/licences">
+		<licence type="generaluseequipment" factions="initiative" />
+		<licence type="generaluseship" factions="initiative" />
+	</add>
+	<add sel="/factions/faction[@id='twinsuns']/licences">
+		<licence type="generaluseship" factions="initiative" />
+		<licence type="generaluseequipment" factions="initiative" />
+        <licence type="militaryship" factions="initiative" />
+        <licence type="militaryequipment" factions="initiative" />
+        <licence type="capitalship" factions="initiative" />
+        <licence type="capitalequipment" factions="initiative" />
+	</add>
+	<add sel="/factions/faction[@id='baobab']/licences">
+		<licence type="generaluseship" factions="initiative" />
+		<licence type="generaluseequipment" factions="initiative" />
+        <licence type="militaryship" factions="initiative" />
+        <licence type="militaryequipment" factions="initiative" />
+        <licence type="capitalship" factions="initiative" />
+        <licence type="capitalequipment" factions="initiative" />
+	</add>
+	<add sel="/factions/faction[@id='tradefederation']/licences">
+		<licence type="generaluseship" factions="initiative" />
+		<licence type="generaluseequipment" factions="initiative" />
+        <licence type="militaryship" factions="initiative" />
+        <licence type="militaryequipment" factions="initiative" />
+        <licence type="capitalship" factions="initiative" />
+        <licence type="capitalequipment" factions="initiative" />
+	</add>
+	<add sel="/factions/faction[@id='tagge']/licences">
+		<licence type="generaluseship" factions="initiative" />
+		<licence type="generaluseequipment" factions="initiative" />
+        <licence type="militaryship" factions="initiative" />
+        <licence type="militaryequipment" factions="initiative" />
+        <licence type="capitalship" factions="initiative" />
+        <licence type="capitalequipment" factions="initiative" />
+	</add>
+	<add sel="/factions/faction[@id='bankingclan']/licences">
+		<licence type="generaluseship" factions="initiative" />
+		<licence type="generaluseequipment" factions="initiative" />
+        <licence type="militaryship" factions="initiative" />
+        <licence type="militaryequipment" factions="initiative" />
+        <licence type="capitalship" factions="initiative" />
+        <licence type="capitalequipment" factions="initiative" />
+	</add>
+  
+</diff>

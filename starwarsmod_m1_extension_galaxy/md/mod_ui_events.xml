@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="SWI_Galaxy_Extension_UI_Events" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+		<!-- Create UI cache value when loading the game instance for the first time, this will be changed via the checkbox-->
+		<cue name="Config_Variables" namespace="this" version="2">
+			<actions>
+				<!-- Create UI cache value -->
+				<set_value name="$CSAStatus" exact="false" />
+				<set_value name="$KaminoStatus" exact="false" />
+				<!--
+				<patch sinceversion="2">
+					<set_value name="$KaminoStatus" exact="false" />
+				</patch>
+				-->
+			</actions>
+		</cue>
+		
+		<!-- Allow CSA to order ships from UDI -->
+		<cue name="Update_CSA_Licences" version="1" instantiate="true">
+			<conditions>
+				<event_cue_signalled/>
+			</conditions>
+			<actions>
+				<!-- Create UI cache value -->
+				<do_if value="not Config_Variables.$CSAStatus?">
+					<set_value name="Config_Variables.$CSAStatus" exact="false"/>
+				</do_if>
+			
+				<!-- Set CSA licenses -->
+				<run_actions ref="ProcessLicenceChange">
+					<param name="CurrentFaction" value="faction.corporate" />
+					<param name="TargetFaction" value="faction.initiative" />
+					<param name="SetLicence" value="Config_Variables.$CSAStatus"/>
+				</run_actions>
+			</actions>
+		</cue>
+		
+		<!-- Allow UDI and Kamino to order from each other -->
+		<cue name="Update_Kamino_Licences" version="1" instantiate="true">
+			<conditions>
+				<event_cue_signalled/>
+			</conditions>
+			<actions>
+				<!-- Create UI cache value if it doesn't exist -->
+				<do_if value="not Config_Variables.$KaminoStatus?">
+					<set_value name="Config_Variables.$KaminoStatus" exact="false"/>
+				</do_if>
+			
+				<!-- Set UDI - Kamino 2-way licences -->
+				<run_actions ref="ProcessTwoWayLicenceChange">
+					<param name="CurrentFaction" value="faction.initiative" />
+					<param name="TargetFaction" value="faction.kamino" />
+					<param name="SetLicence" value="Config_Variables.$KaminoStatus"/>
+				</run_actions>
+			</actions>
+		</cue>
+		
+		<!-- Library function for easy changing of licences -->
+		<library name="ProcessLicenceChange" purpose="run_actions">
+			<params>
+				<param name="CurrentFaction" />
+				<param name="TargetFaction" />
+				<param name="SetLicence" />
+			</params>
+			<actions>
+				<!-- Make sure the factions exist -->
+				<do_if value="($CurrentFaction? and $TargetFaction? and $SetLicence == true)">
+					<!-- <add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="capitalequipment" /> -->
+					<add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="capitalship" />
+					<!-- <add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="militaryequipment" /> -->
+					<add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="militaryship" />
+					<!-- <add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="generaluseequipment" /> -->
+					<add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="generaluseship" />
+				</do_if>
+				
+				<!-- Make sure the factions exist -->
+				<do_elseif value="($CurrentFaction? and $TargetFaction? and $SetLicence != true)">
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="capitalequipment" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="capitalship" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="militaryequipment" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="militaryship" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="generaluseequipment" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="generaluseship" />
+				</do_elseif>
+			</actions>
+			
+			<!-- Clean up the values -->
+			<remove_value name="$CurrentFaction" />
+			<remove_value name="$TargetFaction" />
+			<remove_value name="$SetLicence" />
+		</library>
+		
+		<!-- Library function for easy changing of licences for both param factions -->
+		<library name="ProcessTwoWayLicenceChange" purpose="run_actions">
+			<params>
+				<param name="CurrentFaction" />
+				<param name="TargetFaction" />
+				<param name="SetLicence" />
+			</params>
+			<actions>
+				<!-- Make sure the factions exist -->
+				<do_if value="($CurrentFaction? and $TargetFaction? and $SetLicence == true)">
+					<add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="capitalship" />
+					<add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="militaryship" />
+					<add_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="generaluseship" />
+					
+					<add_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="capitalship" />
+					<add_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="militaryship" />
+					<add_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="generaluseship" />
+				</do_if>
+				
+				<!-- Make sure the factions exist -->
+				<do_elseif value="($CurrentFaction? and $TargetFaction? and $SetLicence != true)">
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="capitalequipment" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="capitalship" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="militaryequipment" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="militaryship" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="generaluseequipment" />
+					<remove_licence faction="$CurrentFaction" licencefaction="$TargetFaction" type="generaluseship" />
+					
+					<remove_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="capitalequipment" />
+					<remove_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="capitalship" />
+					<remove_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="militaryequipment" />
+					<remove_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="militaryship" />
+					<remove_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="generaluseequipment" />
+					<remove_licence faction="$TargetFaction" licencefaction="$CurrentFaction" type="generaluseship" />
+				</do_elseif>
+			</actions>
+			
+			<!-- Clean up the values -->
+			<remove_value name="$CurrentFaction" />
+			<remove_value name="$TargetFaction" />
+			<remove_value name="$SetLicence" />
+		</library>
+	</cues>
+</mdscript>

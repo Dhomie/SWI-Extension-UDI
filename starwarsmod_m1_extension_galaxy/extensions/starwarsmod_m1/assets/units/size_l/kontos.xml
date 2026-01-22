@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<diff>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_left-mid-mtb_4']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_right-mid-mtb_4']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_left-mid-mtb_3']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_right-mid-mtb_3']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_left-mid-mtb_2']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_right-mid-mtb_2']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_left-mid-mtb_1']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+	<replace sel="//component[@name='kontos']/connections/connection[@name='con_m_turret_right-mid-mtb_1']/@tags">turret medium mtbdual mtbquad green red hittable</replace>
+</diff>
+

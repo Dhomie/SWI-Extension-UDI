@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<diff>
+	<!-- SWI removed these, we're re-enabling them -->
+	<add  sel="/components/component/connections">
+		<connection name="con_turret_laser_l_002" group="group05" tags="turret extralarge station component">
+			<offset>
+				<position x="-50" y="40.00003" z="200.0004"/>
+				<quaternion qx="-2.619345E-09" qy="0.7071068" qz="2.619345E-09" qw="-0.7071067"/>
+			</offset>
+		</connection>
+		<connection name="con_turret_laser_l_003" group="group06 " tags="turret extralarge station component">
+			<offset>
+				<position x="50" y="40.00003" z="-199.9996"/>
+				<quaternion qx="-0" qy="-0.7071068" qz="-0" qw="-0.7071068"/>
+			</offset>
+		</connection>
+		<connection name="con_turret_laser_l_014" group="group07 " tags="turret extralarge station component">
+			<offset>
+				<position x="-50" y="-39.99994" z="200.0004"/>
+				<quaternion qx="0.7071067" qy="-3.680834E-07" qz="-0.7071068" qw="3.090863E-08"/>
+			</offset>
+		</connection>
+		<connection name="con_turret_laser_l_015" group="group08 " tags="turret extralarge station component">
+				<offset>
+					<position x="50" y="-40" z="-199.9996"/>
+					<quaternion qx="-0.7071068" qy="-1.376788E-07" qz="-0.7071068" qw="1.99496E-07"/>
+				</offset>
+			</connection>
+	</add>
+
+	<replace  sel="/components/component/connections/connection[@name='con_turret_laser_l_001']/@tags">turret extralarge station component</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_laser_l_004']/@tags">turret extralarge station component</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_laser_l_013']/@tags">turret extralarge station component</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_laser_l_016']/@tags">turret extralarge station component</replace>
+
+	<replace  sel="/components/component/connections/connection[@name='con_turret_001']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_002']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_003']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_004']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_005']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_006']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_007']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_008']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_009']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_010']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_011']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_012']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_013']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_014']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_015']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_turret_016']/@tags">turret small llaser duallaser quadlaser red green hittable</replace>
+
+	<replace  sel="/components/component/connections/connection[@name='con_shieldgen_large_001']/@tags">largelight shield</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_shieldgen_large_002']/@tags">largelight shield</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_shieldgen_large_003']/@tags">largelight shield</replace>
+	<replace  sel="/components/component/connections/connection[@name='con_shieldgen_large_004']/@tags">largelight shield</replace>
+</diff>

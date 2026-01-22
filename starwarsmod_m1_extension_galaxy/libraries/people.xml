@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="//peopledefinitions">
+
+	<!-- UDI -->
+    <people id="initiative_freighter_crew">
+      <fillpercent min="75" max="95" />
+      <person role="service" weight="35">
+        <select faction="initiative" tags="[service, rookie]" />
+      </person>
+      <person role="service" weight="35">
+        <select faction="initiative" tags="[service, regular]" />
+      </person>
+      <person role="marine" weight="10">
+        <select faction="initiative" tags="[marine, rookie]" />
+      </person>
+      <person role="marine" weight="10">
+        <select faction="initiative" tags="[marine, regular]" />
+      </person>
+      <person role="passenger" weight="2">
+        <select faction="initiative" tags="passenger" />
+      </person>
+    </people>
+    <people id="initiative_military_crew">
+      <fillpercent min="75" max="95" />
+      <person role="service" weight="30">
+        <select faction="initiative" tags="[service, rookie]" />
+      </person>
+      <person role="service" weight="60">
+        <select faction="initiative" tags="[service, regular]" />
+      </person>
+      <person role="marine" weight="25">
+        <select faction="initiative" tags="[marine, rookie]" />
+      </person>
+      <person role="marine" weight="60">
+        <select faction="initiative" tags="[marine, regular]" />
+      </person>
+      <person role="prisoner" weight="1">
+        <select faction="initiative" tags="prisoner" />
+      </person>
+    </people>
+    <people id="initiative_veteran_freighter_crew">
+      <fillpercent min="75" max="95" />
+      <person role="service" weight="60">
+        <select faction="initiative" tags="[service, veteran]" />
+      </person>
+      <person role="marine" weight="20">
+        <select faction="initiative" tags="[marine, veteran]" />
+      </person>
+      <person role="passenger" weight="2">
+        <select faction="initiative" tags="passenger" />
+      </person>
+    </people>
+    <people id="initiative_veteran_military_crew">
+      <fillpercent min="80" max="95" />
+      <person role="service" weight="70">
+        <select faction="initiative" tags="[service, veteran]" />
+      </person>
+      <person role="marine" weight="40">
+        <select faction="initiative" tags="[marine, veteran]" />
+      </person>
+      <person role="prisoner" weight="1">
+        <select faction="initiative" tags="prisoner" />
+      </person>
+    </people>
+    <people id="initiative_elite_freighter_crew">
+      <fillpercent min="80" max="100" />
+      <person role="service" weight="65">
+        <select faction="initiative" tags="[service, elite]" />
+      </person>
+      <person role="marine" weight="20">
+        <select faction="initiative" tags="[marine, elite]" />
+      </person>
+      <person role="passenger" weight="2">
+        <select faction="initiative" tags="passenger" />
+      </person>
+    </people>
+    <people id="initiative_elite_military_crew">
+      <fillpercent min="85" max="100" />
+      <person role="service" weight="65">
+        <select faction="initiative" tags="[service, elite]" />
+      </person>
+      <person role="marine" weight="35">
+        <select faction="initiative" tags="[marine, elite]" />
+      </person>
+    </people>
+
+  </add>
+</diff>

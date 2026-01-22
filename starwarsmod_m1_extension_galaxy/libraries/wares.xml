@@ -1,0 +1,951 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+	<!-- Terran modules-->
+	<add sel="/wares">	
+		<ware id="module_ter_build_dockarea_m_01" name="{20104,61901}" description="{20104,61902}" transport="container" volume="1" tags="module">
+			<price min="92680858" average="109036303" max="125391749" />
+			<production time="600" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="claytronics" amount="900" />
+					<ware ware="energycells" amount="10000" />
+					<ware ware="hullparts" amount="1800" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_build" />
+				</research>
+			</research>
+			<component ref="buildmodule_ter_ships_m_dockarea_01_macro" />
+			<restriction licence="station_equip_sm" />
+			<owner faction="initiative" />
+		</ware>
+		<ware id="module_ter_def_disc_01" name="{20104,95101}" description="{20104,95102}" transport="container" volume="1" tags="module">
+			<price min="1231845" average="1449230" max="1666614" />
+			<production time="210" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="claytronics" amount="50" />
+					<ware ware="energycells" amount="1000" />
+					<ware ware="hullparts" amount="100" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_defence" />
+				</research>
+			</research>
+			<component ref="defence_ter_disc_01_macro" />
+			<restriction licence="station_gen_intermediate" />
+			<owner faction="initiative" />
+		</ware>
+		<ware id="module_ter_def_tube_01" name="{20104,95201}" description="{20104,95202}" transport="container" volume="1" tags="module">
+			<price min="866932" average="1019921" max="1172909" />
+			<production time="180" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="claytronics" amount="35" />
+					<ware ware="energycells" amount="600" />
+					<ware ware="hullparts" amount="70" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_defence" />
+				</research>
+			</research>
+			<component ref="defence_ter_tube_01_macro" />
+			<restriction licence="station_gen_intermediate" />
+			<owner faction="initiative" />
+		</ware>
+		<ware id="module_ter_equip_dockarea_m_01" name="{20104,61601}" description="{20104,61602}" transport="container" volume="1" tags="module">
+			<price min="32174490" average="37852341" max="43530192" />
+			<production time="300" amount="1" method="default" name="{20206,901}">
+				<primary>
+					<ware ware="claytronics" amount="700" />
+					<ware ware="energycells" amount="7500" />
+					<ware ware="hullparts" amount="1200" />
+				</primary>
+			</production>
+			<research time="10">
+				<research>
+					<ware ware="research_module_build" />
+				</research>
+			</research>
+			<component ref="buildmodule_ter_equip_m_dockarea_01_macro" />
+			<restriction licence="station_equip_sm" />
+			<owner faction="initiative" />
+		</ware>
+	</add>
+
+<!-- Newly introduced stuff -->
+	<add sel="/wares/ware[@id='prod_imp_shipsupplies']">
+		<owner faction="initiative" />
+	</add>
+
+<!-- UNIVERSAL DEFENSE INITIATIVE -->
+	<!-- Engines -->
+	<add sel="/wares/ware[@id='engine_s_starslinger']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_s_starscreamer']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_s_ter12']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_s_brightstar']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_m_gg0']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_ml_ter80']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_ml_ter85']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_ml_galaxy15']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_ml_ter85']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_imp_m_travel']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_imp_m_combat']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_imp_m_allround']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_l_imp_acc']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_l_starliner']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_l_gemon4']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_l_moncal8']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_l_commerce']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_xl_procursator']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_xl_destroyeri']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_xl_destroyerii']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_incom']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_incomh']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_tie']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_tiehd']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_rendili_isd']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_vindicator']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_imp_light_cruiser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_546']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_generic_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_genericdr_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_neutron']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_dread_all']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_kontos']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_raider']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_lambda']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_bff']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_raider']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_laat']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_arc170']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_sphyrna']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_valor']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_proclamator']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_mc75']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_venator_xl']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_keldabe']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_gozanti_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='engine_mc80']">
+		<owner faction="initiative" />
+	</add>
+	
+	<!-- Turrets -->
+	<add sel="/wares/ware[@id='turret_s_cec_twin']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_s_lambda']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_doublelr_turbolaser_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_doublelr_turbolaser546_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_doublelr_turbolaser_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_doublelr_turbolaser_blue']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_double_turbolaser_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_triple_turbolaser_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_quadkdd_turbolaser_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_station_massdriver']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_mando_massdriver']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_double_ionsv200']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_double_ionsw10']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_mando_htb_orange']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_l_mando_double_ion']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_h9single_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_h9single_green_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_h9single_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_h9single_red_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_h9dual_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_h9dual_green_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_xx9single_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_xx9dual_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ag2g']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ag1g']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ag1g_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ag2g_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ion_nk5']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ion_nk7']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ion_nk7_ball']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ion_single']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ion_single_ball']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ion_dualmm1']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_llaser_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_llaser_green_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_llaser_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_llaser_red_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_llaser_blue']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_llaser_blue_02']">
+		<owner faction="initiative" />
+	</add>
+	<!--
+	<add sel="/wares/ware[@id='turret_m_duallaser_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_duallaser_green_02']">
+		<owner faction="initiative" />
+	</add>
+	-->
+	<add sel="/wares/ware[@id='turret_m_duallaser_blue']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_duallaser_blue_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_duallaserrh8_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_duallaserrh8_red_02']">
+		<owner faction="initiative" />
+	</add>
+	<!--
+	<add sel="/wares/ware[@id='turret_m_quadlaser_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_quadlaser_green_02']">
+		<owner faction="initiative" />
+	</add>
+	-->
+	<add sel="/wares/ware[@id='turret_m_quadlaser_blue']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_quadlaser_blue_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_quadlaserlancer_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_quadlaserlancer_green_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mando_ltbdual']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mtbdualven_blue']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mando_ltbdual_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ltbquad_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_ltbquad_green_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_flak_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_flak_blue']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mtbsingle_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mtbsingle_blue']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_reb_mtbsingle_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_tractor_heavy']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mtbdual_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mtbdualtm2_red']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_mtbquad_green']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_tractor_heavy']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_sw_mining_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_sw_mining_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_conctube']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_conctubelight']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_torptube']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_m_hturbolaser_red_ball']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_vcx100_shorttractor']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='turret_gen_m_scrapbeam_sw']">
+		<owner faction="initiative" />
+	</add>
+
+	<!-- Shields -->
+	<add sel="/wares/ware[@id='shield_s_gnkastro']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_p12']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_novaldex40']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_novaldex45']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_quintadq2']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_cec1077']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_auxtie']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_novaldex60']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_r4astro']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_q7astro']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_r2astro']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_r2astrohead']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_s19astro']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_s_tabsx']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_m_novaldexga30_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_m_novaldexga30_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_m_mandalmotorssm1_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_m_mandalmotorssm1_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_ll_440palisade']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_ll_mc40']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_lh_kuat900']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_lh_vsd']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_lh_kontos']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_lh_mc50']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_l_station_imp']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_proclamator']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_xl_isd_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_xl_procursator']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_xll_quitadbluefield']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_xll_mco6']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='shield_xlh_dbsoldguard']">
+		<owner faction="initiative" />
+	</add>
+	
+	<!-- Weapons -->
+	<add sel="/wares/ware[@id='weapon_blaster_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_eb_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_ix4_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_arx_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_taim1_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_taim2_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_sw4_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_kx5_s_turret']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_xv1_m_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_xx3_m_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_ex_m_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_ga60_m_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_ls1_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_ls7_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_ls9_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_nk3_s_laser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_brute']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_krupx_s_guided']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_heavyprotonlauncher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_protonlauncher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_mediumconclauncher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_laat_emp']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_mg2launcher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_mg1launcher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_hm6launcher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_mg9launcher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_flexlauncher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_bomblauncher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_ts5protonlauncher']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='weapon_mining_drill']">
+		<owner faction="initiative" />
+	</add>
+	<!-- Missile specifically for the LAAT gunboat -->
+	<add sel="/wares/ware[@id='missile_laat_emp']">
+		<owner faction="initiative" />
+	</add>
+
+<!-- Ships -->
+	<!-- Combat ships -->
+	<add sel="/wares/ware[@id='r41']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='tie_striker']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='tie_fighter_van']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='tie_interceptor_rg']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='tie_defender']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='tie_echelon']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='arc170']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='laat_com']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='customs_corvette']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='defender_corvette']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='hammerhead_corvette']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='crusader']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='raider']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='vsd2']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='enforcer']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='neutronstar']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='dreadnaught_alliance']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='imp_light_cruiser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='imp_cruiser_546']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='kontos']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='genosian_cruiser']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='acclamator2']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='valor_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='praetorian_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='proclamator']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='isd_1']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='procursator']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='mc75']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='venator_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='keldabe']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='mc80']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='ship_gen_resupplier_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='mc80crain']">
+		<owner faction="initiative" />
+	</add>
+
+<!-- Non-combat ships -->
+	<add sel="/wares/ware[@id='actioniv']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='actioniv_solid']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='actioniv_gas']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='gozanti_civ_miner']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='css1']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='lambda_shuttle']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='acclamator1']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='bff_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='neutronstar_builder']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='aa9_liquid']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='aa9_solid']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='quad_jumper']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='cor_scrapper']">
+		<owner faction="initiative" />
+	</add>
+<!-- Stations -->
+	<add sel="/wares/ware[@id='hab_imp_l_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='hab_imp_m_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='hab_imp_s_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='hab_nrl_xl']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_l_container_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_m_container_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_s_container_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_l_liquid_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_m_liquid_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_s_liquid_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_l_solid_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_m_solid_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='storage_imp_s_solid_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='dockarea_imp_m_station_01_hightech']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_imp_base_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_imp_base_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_imp_base_03']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_imp_cross_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_imp_vertical_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_imp_vertical_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_nrl_ark']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_nrl_scaffold']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='struct_nrl_straight']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='pier_imp_harbor_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='pier_imp_harbor_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='pier_imp_harbor_03']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='pier_imp_harbor_04']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='prod_imp_claytronics']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='prod_imp_energycells']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='prod_imp_foodrations']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='prod_imp_hullparts']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='prod_imp_meat']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='prod_imp_medicalsupplies']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='prod_imp_wheat']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='defence_imp_claim_02']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='buildmodule_imp_ships_l']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='buildmodule_imp_ships_xl']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='buildmodule_imp_equip_l']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='buildmodule_imp_equip_xl']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_energycells_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_graphene_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_microchips_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_plasmaconductors_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_quantumtubes_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_refinedmetals_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_siliconwafers_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_spices_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_superfluidcoolant_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_water_01']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_prod_scrap_recycler']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='module_gen_proc_scrapworks']">
+		<owner faction="initiative" />
+	</add>
+	<add sel="/wares/ware[@id='pier_golan3_pier']">
+		<owner faction="initiative" />
+	</add>
+
+	<!-- Egosoft cursed this module, since not having it apparently breaks the UI, the blueprint sales menu -->
+	<add sel="/wares/ware[@id='module_arg_radar_dish_01']">
+		<owner faction="initiative" />
+	</add>
+</diff>

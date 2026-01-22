@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="libraries.xsd">
+	<add sel="//stations">
+		<!-- IEP  -->
+		<station id="shipyard_initiative" group="shipyard_initiative">
+			<category tags="shipyard" faction="[initiative]"/>
+		</station>
+		<station id="wharf_initiative" group="wharf_initiative">
+			<category tags="wharf" faction="[initiative]"/>
+		</station>
+		<station id="tradestation_initiative" group="tradestation_imperial">
+			<category tags="tradestation" faction="[initiative]"/>
+		</station>
+		<station id="defence_initiative" group="defence_initiative">
+			<category tags="defence" faction="[initiative]"/>
+		</station>
+		<station id="equipmentdock_initiative" group="equipmentdock_initiative">
+			<category tags="equipmentdock" faction="[initiative]" />
+		</station>
+		<station id="hullparts_plant_initiative" group="initiative_hullparts_plant">
+			<category tags="hullparts_plant" faction="[initiative]" />
+		</station>
+		<station id="claytronics_plant_initiative" group="initiative_claytronics_plant">
+			<category tags="claytronics_plant" faction="[initiative]" />
+		</station>
+	</add>
+</diff>

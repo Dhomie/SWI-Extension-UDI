@@ -1,0 +1,1251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<diff>
+	<!-- Replace Xenon jobs so they have an increased presence, and max (1.0) loadout, no mercy -->
+	<!-- Xenon capital patrol based out of Wild Space/UR 4-5 sectors -->
+	<replace sel="//jobs/job[@id='xenon_capitalship_urse']">
+		<job id="xenon_capitalship_urse" name="{999840,613210}" comment="3 patrols randomly scattered, so the last ownerless sector provides maximum resistance">
+			<modifiers commandeerable="true" />
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.sector" />
+				</order>
+			</orders>
+			<time interval="600" />
+			<category faction="xenon" tags="[military, capitalship]" size="ship_xl" />
+			<quota galaxy="3" maxgalaxy="3" />
+			<location class="galaxy" macro="swi_galaxy_macro" faction="ownerless" relation="self" comparison="exact" matchextension="false"  tags="seur"/>
+			<environment gate="true" buildatshipyard="false" />
+			<ship>
+				<select faction="xenon" tags="[military, capitalship]" size="ship_xl" />
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="xenon" overridenpc="true" />
+			</ship>
+			<subordinates>
+				<subordinate job="xenon_fighter_escort" />
+				<subordinate job="xenon_fighter_escort" />
+			</subordinates>
+		</job>
+	</replace>
+	
+	<!-- Xenon capital patrol based out of UR 1-3 sectors -->
+	<replace sel="//jobs/job[@id='xenon_capitalship_urnw']">
+		<job id="xenon_capitalship_urnw" name="{999840,613210}" comment="3 patrols randomly scattered, so the last ownerless sector provides maximum resistance">
+			<modifiers commandeerable="true" />
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.sector" />
+				</order>
+			</orders>
+			<time interval="600" />
+			<category faction="xenon" tags="[military, capitalship]" size="ship_xl" />
+			<quota galaxy="3" maxgalaxy="3" />
+			<location class="galaxy" macro="swi_galaxy_macro" faction="ownerless" relation="self" comparison="exact" matchextension="false"  tags="nwur"/>
+			<environment gate="true" buildatshipyard="false" />
+			<ship>
+				<select faction="xenon" tags="[military, capitalship]" size="ship_xl" />
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="xenon" overridenpc="true" />
+			</ship>
+			<subordinates>
+				<subordinate job="xenon_fighter_escort" />
+				<subordinate job="xenon_fighter_escort" />
+			</subordinates>
+		</job>
+	</replace>
+	
+	<!-- Xenon fighter patrol based out of Wild Space/UR 4-5 sectors -->
+	<replace sel="//jobs/job[@id='xenon_fighter_urse']">
+		<job id="xenon_fighter_urse" name="{999840,613210}" comment="9 patrols randomly scattered, so the last ownerless sector provides maximum resistance">
+			<modifiers commandeerable="true" />
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.sector" />
+				</order>
+			</orders>
+			<category faction="xenon" tags="[military, fighter]" size="ship_s" />
+			<quota galaxy="6"/>
+			<time interval="300" />
+			<location class="galaxy" macro="swi_galaxy_macro" faction="ownerless" relation="self" comparison="exact" matchextension="false"  tags="seur"/>
+			<environment gate="true" buildatshipyard="false" />
+			<ship>
+				<select faction="xenon" tags="[military, fighter]" size="ship_s" />
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="xenon" overridenpc="true" />
+			</ship>
+			<subordinates>
+				<subordinate job="xenon_fighter_escort" />
+			</subordinates>
+		</job>
+	</replace>
+
+	<!-- Xenon fighter patrol based out of UR 1-3 sectors -->
+	<replace sel="//jobs/job[@id='xenon_fighter_urnw']">
+		<job id="xenon_fighter_urnw" name="{999840,613210}" comment="9 patrols randomly scattered, so the last ownerless sector provides maximum resistance">
+			<modifiers commandeerable="true" />
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.sector" />
+				</order>
+			</orders>
+			<time interval="300" />
+			<category faction="xenon" tags="[military, fighter]" size="ship_s" />
+			<quota galaxy="6"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="ownerless" relation="self" comparison="exact" matchextension="false"  tags="nwur"/>
+			<environment gate="true" buildatshipyard="false" />
+			<ship>
+				<select faction="xenon" tags="[military, fighter]" size="ship_s" />
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="xenon" overridenpc="true" />
+			</ship>
+			<subordinates>
+				<subordinate job="xenon_fighter_escort" />
+			</subordinates>
+		</job>
+	</replace>
+	
+	<!-- Xenon fighter escort with increased wing quota -->
+	<replace sel="//jobs/job[@id='xenon_fighter_escort']">
+		<job id="xenon_fighter_escort" name="{999840,613210}" startactive="false">
+			<orders>
+				<order order="Escort" default="true">
+					<param name="overrideformationskill" value="true" />
+				</order>
+			</orders>
+			<category faction="xenon" tags="[military, fighter]" size="ship_s" />
+			<quota wing="5" />
+			<location class="galaxy" macro="xu_ep2_universe_macro" />
+			<environment gate="true" buildatshipyard="false" />
+			<modifiers subordinate="true" />
+			<ship>
+				<select faction="xenon" tags="[military, fighter]" size="ship_s" />
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="xenon" overridenpc="true" />
+			</ship>
+		</job>
+	</replace>
+
+	<add sel="/jobs">
+<!-- UDI -->
+	<!-- Recon jobs -->
+		<job id="initiative_scout_patrol_s" name="{20204,2801}" comment="each border sector * 2">
+			<modifiers commandeerable="true" />
+			<orders>
+			<order order="Recon" default="true" />
+			</orders>
+			<category faction="initiative" tags="[factionlogic, scout]" size="ship_s" />
+			<quota galaxy="1" maxgalaxy="2" cluster="1" />
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="neutral" comparison="lt" matchextension="false" />
+			<environment buildatshipyard="true" preferbuilding="true" />
+			<ship>
+				<select faction="initiative" tags="[fighter, military]" size="ship_s" />
+				<loadout>
+					<level max="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true" />
+			</ship>
+		</job>
+
+	<!-- Owned space defense patrols -->
+		<job id="initiative_m_patrol" name="{7112015,40}">
+			<modifiers commandeerable="true"/>
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.cluster" />
+				</order>
+			</orders>
+			<category faction="initiative" tags="[factionlogic, military, mission, corvette]" size="ship_m"/>
+			<quota galaxy="4" maxgalaxy="14" sector="1"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false"/>
+			<environment buildatshipyard="true"/>
+			<ship>
+				<select faction="initiative" tags="[corvette, military]" size="ship_m"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_s_x2"/>
+			</subordinates>
+		</job>
+		
+		<!-- Ain't fucking around with this one, TIE Defender police patrols for best results-->
+		<job id="initiative_s_police_Defender" name="{999840,610210}" comment="each sector, expansion">
+        <modifiers commandeerable="false" />
+        <orders>
+          <order order="Police" default="true" />
+        </orders>
+        <category faction="initiative" tags="[factionlogic, military, police]" size="ship_s" />
+        <quota galaxy="7" maxgalaxy="10" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" policefaction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[military, police, tied]" size="ship_s" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+        <subordinates>
+          <subordinate job="initiative_escort_s_police" />
+        </subordinates>
+      </job>
+		
+	<!-- General patrols -->	
+		<job id="initiative_l_patrol" name="{7112015,40}">
+			<modifiers commandeerable="true"/>
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.cluster" />
+				</order>
+			</orders>
+			<category faction="initiative" tags="[factionlogic, military, mission, surgical]" size="ship_l"/>
+			<quota galaxy="2" maxgalaxy="14" sector="1"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false"/>
+			<environment buildatshipyard="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, large_command]" size="ship_l"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s"/>
+			</subordinates>
+		</job>
+		
+		<job id="initiative_xl_flagship_patrol" name="{7112015,40}">
+			<modifiers commandeerable="true"/>
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.cluster" />
+				</order>
+			</orders>
+			<category faction="initiative" tags="[factionlogic, military, mission, capitalship, surgical]" size="ship_xl"/>
+			<quota galaxy="1" maxgalaxy="7" sector="1"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false"/>
+			<environment buildatshipyard="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, flagship, carrier]" size="ship_xl"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_resupplier"/>
+				<subordinate job="initiative_escort_l"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s"/>
+				<subordinate job="initiative_escort_s"/>
+				<subordinate job="initiative_escort_s"/>
+				<subordinate job="initiative_escort_s"/>
+			</subordinates>
+		</job>
+		
+	<!-- Escort jobs -->
+		<job id="initiative_escort_l" name="{7112015,42}" startactive="false">
+			<orders>
+				<order order="Escort" default="true">
+					<param name="formation" value="formationshape.invvshape"/>
+					<param name="overrideformationskill" value="true"/>
+				</order>
+			</orders>
+			<category faction="initiative" tags="[military]" size="ship_l"/>
+			<quota wing="2"/>
+			<location class="galaxy" macro="swi_galaxy_macro"/>
+			<environment buildatshipyard="true"/>
+			<modifiers subordinate="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, large_escort]" size="ship_l"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s_x2"/>
+			</subordinates>
+		</job>
+		
+		<job id="initiative_escort_m" name="{7112015,42}" startactive="false">
+			<orders>
+				<order order="Escort" default="true">
+					<param name="formation" value="formationshape.dartvertical"/>
+					<param name="formationparam" value="2500m"/>
+					<param name="overrideformationskill" value="true"/>
+				</order>
+			</orders>
+			<category faction="initiative" tags="[military]" size="ship_m"/>
+			<quota wing="2"/>
+			<location class="galaxy" macro="swi_galaxy_macro"/>
+			<environment buildatshipyard="true"/>
+			<modifiers subordinate="true"/>
+			<ship>
+				<select faction="initiative" tags="[corvette, military]" size="ship_m"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+		</job>
+		
+		<job id="initiative_escort_s" name="{7112015,42}" startactive="false">
+			<orders>
+				<order order="Escort" default="true">
+					<param name="formation" value="formationshape.dartvertical"/>
+					<param name="formationparam" value="2500m"/>
+					<param name="overrideformationskill" value="true"/>
+				</order>
+			</orders>
+			<category faction="initiative" tags="[military]" size="ship_s"/>
+			<quota wing="8"/>
+			<location class="galaxy" macro="swi_galaxy_macro"/>
+			<environment buildatshipyard="true"/>
+			<modifiers subordinate="true"/>
+			<ship>
+				<select faction="initiative" tags="[fighter, military]" size="ship_s"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+		</job>
+		
+		<job id="initiative_escort_s_x2" name="{7112015,42}" startactive="false">
+			<orders>
+				<order order="Escort" default="true">
+					<param name="formation" value="formationshape.dartvertical"/>
+					<param name="formationparam" value="2500m"/>
+					<param name="overrideformationskill" value="true"/>
+				</order>
+			</orders>
+			<category faction="initiative" tags="[military]" size="ship_s"/>
+			<quota wing="2"/>
+			<location class="galaxy" macro="swi_galaxy_macro"/>
+			<environment buildatshipyard="true"/>
+			<modifiers subordinate="true"/>
+			<ship>
+				<select faction="initiative" tags="[fighter, military]" size="ship_s"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+		</job>
+		
+		<job id="initiative_escort_s_police" name="{999840,610210}" startactive="false">
+			<orders>
+				<order order="Escort" default="true">
+					<param name="formation" value="formationshape.dartvertical"/>
+					<param name="formationparam" value="2500m"/>
+					<param name="overrideformationskill" value="true"/>
+				</order>
+			</orders>
+			<category faction="initiative" tags="[military]" size="ship_s"/>
+			<quota wing="3"/>
+			<location class="galaxy" macro="swi_galaxy_macro"/>
+			<environment buildatshipyard="true"/>
+			<modifiers subordinate="true"/>
+			<ship>
+				<select faction="initiative" tags="[police, military]" size="ship_s"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+		</job>
+		
+	<!-- Expeditionary jobs, which can leave owned space-->
+		<!-- Carrier fleets -->
+		<job id="initiative_expeditionary_flagship_xl" name="{7112015,41}">
+			<modifiers commandeerable="true"/>
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.cluster" />
+				</order>
+			</orders>
+			<category faction="initiative" tags="[factionlogic, military, mission, expedition, capitalship]" size="ship_xl"/>
+			<quota galaxy="2" maxgalaxy="4" cluster="1"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+			<environment buildatshipyard="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, mission, flagship, carrier]" size="ship_xl"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_resupplier"/>
+				<subordinate job="initiative_escort_expeditionary_l"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s"/>
+				<subordinate job="initiative_escort_s"/>
+				<subordinate job="initiative_escort_s"/>
+				<subordinate job="initiative_escort_s"/>
+				<subordinate job="initiative_escort_s"/>
+			</subordinates>
+		</job>
+		
+		<!-- Battleship fleets, set to building preferance, so they won't spawn -->
+		<job id="initiative_expeditionary_general_xl" name="{7112015,41}">
+			<modifiers commandeerable="true"/>
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.cluster" />
+				</order>
+			</orders>
+			<category faction="initiative" tags="[factionlogic, military, mission, expedition, capitalship]" size="ship_xl"/>
+			<quota galaxy="4" maxgalaxy="8" cluster="1"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+			<environment buildatshipyard="true" preferbuilding="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, mission, flagship, battleship]" size="ship_xl"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_resupplier"/>
+				<subordinate job="initiative_escort_expeditionary_l"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s"/>
+			</subordinates>
+		</job>
+		
+		<job id="initiative_expeditionary_l" name="{7112015,41}">
+			<modifiers commandeerable="true"/>
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.cluster" />
+				</order>
+			</orders>
+			<category faction="initiative" tags="[factionlogic, military, expedition, surgical]" size="ship_l"/>
+			<quota galaxy="7" maxgalaxy ="14" cluster="1"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+			<environment buildatshipyard="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, mission, large_command]" size="ship_l"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_l"/>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s"/>
+			</subordinates>
+		</job>
+		
+		<job id="initiative_expeditionary_m" name="{7112015,41}">
+			<modifiers commandeerable="true"/>
+			<orders>
+				<order order="Patrol" default="true">
+					<param name="range" value="class.cluster" />
+				</order>
+			</orders>
+			<category faction="initiative" tags="[factionlogic, military, expedition, corvette]" size="ship_m"/>
+			<quota galaxy="14" maxgalaxy ="28" sector="2"/>
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+			<environment buildatshipyard="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, mission, corvette]" size="ship_m"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s_x2" />
+			</subordinates>
+		</job>
+		
+		<job id="initiative_resupplier" name="{20204,5501}">
+			<orders>
+				<order order="SupplyFleet" default="true" />
+			</orders>
+			<quota galaxy="1" maxgalaxy="2" cluster="1" />
+			<category faction="initiative" tags="[resupplier]" size="ship_xl" />
+			<location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+			<environment buildatshipyard="true" />
+			<ship>
+				<select faction="initiative" tags="[resupplier]" size="ship_xl" />
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true" />
+			</ship>
+		</job>
+		
+	<!-- Special escorts -->	
+		<!-- RESUPPLIER -->
+		<job id="initiative_escort_resupplier" name="{20204,5501}" startactive="false">
+			<orders>
+				<order order="SupplyFleet" default="true">
+					<param name="formation" value="formationshape.triangle" />
+					<param name="overrideformationskill" value="true" />
+			</order>
+			</orders>
+			<category faction="initiative" tags="[resupplier]" size="ship_xl" />
+			<quota wing="1" />
+			<location class="galaxy" macro="swi_galaxy_macro" />
+			<environment buildatshipyard="true" />
+			<modifiers subordinate="true" />
+			<ship>
+				<select faction="initiative" tags="[resupplier]" size="ship_xl" />
+				<loadout>
+					<level exact="1.0" />
+					<variation exact="0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true" />
+			</ship>
+		</job>
+		
+		<job id="initiative_escort_expeditionary_l" name="{7112015,42}" startactive="false">
+			<orders>
+				<order order="Escort" default="true">
+					<param name="formation" value="formationshape.dartvertical"/>
+					<param name="overrideformationskill" value="true"/>
+				</order>
+			</orders>
+			<category faction="initiative" tags="[military]" size="ship_l"/>
+			<quota wing="3"/>
+			<location class="galaxy" macro="swi_galaxy_macro"/>
+			<environment buildatshipyard="true"/>
+			<modifiers subordinate="true"/>
+			<ship>
+				<select faction="initiative" tags="[military, mission, large_general]" size="ship_l"/>
+				<loadout>
+					<level exact="1.0" />
+				</loadout>
+				<owner exact="initiative" overridenpc="true"/>
+			</ship>
+			<subordinates>
+				<subordinate job="initiative_escort_m"/>
+				<subordinate job="initiative_escort_s" />
+			</subordinates>
+		</job>
+		
+<!-- Economic jobs-->
+	<!-- Neutron Construction vessel for Rogue Imperials -->
+      <job id="initiative_construction_vessel_l" name="{20204,5101}">
+        <modifiers commandeerable="true" />
+        <orders>
+          <order order="FindBuildTasks" default="true">
+            <param name="maxjumps" value="5" />
+          </order>
+        </orders>
+        <category faction="initiative" tags="[factionlogic, builder]" size="ship_l" />
+        <quota galaxy="3" sector="1"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[builder]" size="ship_l" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+	  
+	<!-- Mining Jobs, these should be only for own territory -->
+	  <job id="initiative_free_miner_l_liquid" name="{20204,5701}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+			<param name="preferownspace" value="true" />
+          </order>
+        </orders>
+        <basket basket="gases" />
+        <category faction="initiative" tags="[factionlogic, freighter, miner]" size="ship_l" />
+        <quota galaxy="6" maxgalaxy="12" sector="2"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="gases" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[miner, liquid]" size="ship_l" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+          <cargo>
+            <wares multiple="true">
+              <fillpercent min="0" max="100" profile="inversebell" />
+            </wares>
+          </cargo>
+        </ship>
+      </job>
+	
+      <job id="initiative_free_miner_m_liquid" name="{20204,5701}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+			<param name="preferownspace" value="true" />
+          </order>
+        </orders>
+        <basket basket="gases" />
+        <category faction="initiative" tags="[factionlogic, freighter, miner]" size="ship_m" />
+        <quota galaxy="12" maxgalaxy="24" sector="4"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="gases" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[miner, liquid]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+          <cargo>
+            <wares multiple="true">
+              <fillpercent min="0" max="100" profile="inversebell" />
+            </wares>
+          </cargo>
+        </ship>
+      </job>
+	  
+	  <!-- Free Miners mine anything -->
+	  <job id="initiative_free_miner_l_mineral" name="{20204,5601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+			<param name="preferownspace" value="true" />
+          </order>
+        </orders>
+        <basket basket="minerals" />
+        <category faction="initiative" tags="[factionlogic, freighter, miner]" size="ship_l" />
+        <quota galaxy="5" maxgalaxy="7" sector="1"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="minerals" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[miner, solid]" size="ship_l" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+          <cargo>
+            <wares>
+              <fillpercent min="0" max="100" profile="inversebell" />
+            </wares>
+          </cargo>
+        </ship>
+      </job>
+	  
+	  <job id="initiative_free_miner_m_mineral" name="{20204,5601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+			<param name="preferownspace" value="true" />
+          </order>
+        </orders>
+        <basket basket="minerals" />
+        <category faction="initiative" tags="[factionlogic, freighter, miner]" size="ship_m" />
+        <quota galaxy="5" maxgalaxy="7" sector="1"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="minerals" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[miner, solid]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+          <cargo>
+            <wares>
+              <fillpercent min="0" max="100" profile="inversebell" />
+            </wares>
+          </cargo>
+        </ship>
+      </job>
+	  
+	  <!-- Economy Miners mine anything BUT Ice -->
+	  <job id="initiative_economy_miner_l_mineral" name="{20204,5601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+			<param name="preferownspace" value="true" />
+          </order>
+        </orders>
+        <basket basket="minerals_no_ice" />
+        <category faction="initiative" tags="[factionlogic, freighter, miner]" size="ship_l" />
+        <quota galaxy="12" maxgalaxy="24" sector="2"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="minerals" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[miner, solid]" size="ship_l" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+          <cargo>
+            <wares>
+              <fillpercent min="0" max="100" profile="inversebell" />
+            </wares>
+          </cargo>
+        </ship>
+      </job>
+	  
+	  <job id="initiative_economy_miner_m_mineral" name="{20204,5601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+			<param name="preferownspace" value="true" />
+          </order>
+        </orders>
+        <basket basket="minerals_no_ice" />
+        <category faction="initiative" tags="[factionlogic, freighter, miner]" size="ship_m" />
+        <quota galaxy="12" maxgalaxy="24" sector="4"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="minerals" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[miner, solid]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+          <cargo>
+            <wares>
+              <fillpercent min="0" max="100" profile="inversebell" />
+            </wares>
+          </cargo>
+        </ship>
+      </job>
+	  
+	  <job id="initiative_free_compactor_l" name="{20204,10023}">
+        <modifiers commandeerable="true" />
+        <orders>
+          <order order="SalvageRoutine" default="true">
+            <param name="range" value="5" />
+          </order>
+        </orders>
+        <basket basket="rawscrap" />
+        <category faction="initiative" tags="[factionlogic, compactor]" size="ship_l" />
+        <quota galaxy="1" maxgalaxy="2" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="rawscrap" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[compactor]" size="ship_l" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+	  
+	  <job id="initiative_free_tug" name="{20204,5401}">
+        <modifiers commandeerable="true" />
+        <orders>
+          <order order="SalvageRoutine" default="true">
+            <param name="range" value="5" />
+          </order>
+        </orders>
+        <basket basket="rawscrap" />
+        <category faction="initiative" tags="[factionlogic, tug]" size="ship_s" />
+        <quota galaxy="6" maxgalaxy="12"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" regionbasket="rawscrap" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[tug]" size="ship_s" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+	  
+	<!-- Trade jobs -->
+	  <!-- Newly introduced Ship Supplies trader -->
+	  <job id="initiative_supplies_trader_m" name="{999840,614310}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="shipsupplies" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="5" maxgalaxy="7" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+	  
+	  <!-- Logistics traders trade all container wares the UDI Closed Loop economy uses -->
+	  <!-- They are not meant to take part in the Universal economy flow of the galaxy -->
+	  <job id="initiative_logistics_trader_l" name="{7112015,12}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="initiative_all_container" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_l" />
+        <quota galaxy="21" maxgalaxy="30" sector="3"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_l" />
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_logistics_trader_m" name="{7112015,12}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="initiative_all_container" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="35" maxgalaxy="50" sector="5"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+	
+      <job id="initiative_energycell_trader_l" name="{20204,201}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="energycells" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_l" />
+        <quota galaxy="14" maxgalaxy="20" sector="2" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_l" />
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_energycell_trader_m" name="{20204,201}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="energycells" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="14" maxgalaxy="20" sector="2" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+		
+	<!--
+      <job id="initiative_equipment_trader_m" name="{20204,401}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="equipment" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="10" maxgalaxy="14" sector="2"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_construction_trader_l" name="{20204,401}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="construction_stations" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_l" />
+        <quota galaxy="7" maxgalaxy="10" sector="1"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_l" />
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_construction_trader_m" name="{20204,401}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="construction_stations" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="14" maxgalaxy="20" sector="2"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+	  <job id="initiative_refinedgas_trader_l" name="{20204,601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="refined_gas" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_l" />
+        <quota galaxy="7" maxgalaxy="10" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_l" />
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_refinedgas_trader_m" name="{20204,601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="refined_gas" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="7" maxgalaxy="10" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_refinedmineral_trader_l" name="{20204,601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="refined_mineral" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_l" />
+        <quota galaxy="7" maxgalaxy="10" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_l" />
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_refinedmineral_trader_m" name="{20204,601}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="refined_mineral" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="7" maxgalaxy="10" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_tech_trader_l" name="{999840,610110}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="tech" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_l" />
+        <quota galaxy="7" maxgalaxy="10" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_l" />
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_tech_trader_m" name="{999840,613610}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="tech" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="7" maxgalaxy="10" sector="1" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+	-->
+      <job id="initiative_food_trader_m" name="{999840,612510}">
+        <modifiers rebuild="true" commandeerable="true" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="minbuy" value="0" />
+            <param name="maxbuy" value="5" />
+            <param name="minsell" value="0" />
+            <param name="maxsell" value="5" />
+          </order>
+        </orders>
+        <basket basket="food" />
+        <category faction="initiative" tags="[factionlogic, freighter, trader]" size="ship_m" />
+        <quota galaxy="14" maxgalaxy="20" sector="2" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+	<!-- Station Trader Jobs, by request only -->
+      <job id="initiative_stationtrader_m" name="{20204,801}">
+        <modifiers rebuild="true" commandeerable="false" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="maxbuy" value="5" />
+          </order>
+        </orders>
+        <basket basket="all_container" />
+        <category faction="initiative" tags="[stationtrader]" size="ship_m" />
+        <quota galaxy="0" maxgalaxy="20" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_m" />
+          <loadout>
+            <level exact="1" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+
+      <job id="initiative_stationtrader_l" name="{999840,610110}">
+        <modifiers rebuild="true" commandeerable="false" />
+        <orders>
+          <order order="TradeRoutine" default="true">
+            <param name="maxbuy" value="5" />
+          </order>
+        </orders>
+        <basket basket="all_container" />
+        <category faction="initiative" tags="[stationtrader]" size="ship_l" />
+        <quota galaxy="0" maxgalaxy="10" />
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true" />
+        <ship>
+          <select faction="initiative" tags="[trader, container]" size="ship_l" />
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true" />
+        </ship>
+      </job>
+		
+	<!-- Station Miner Jobs, by request only -->
+      <job id="initiative_stationminer_m_liquid" name="{999840,614810}">
+        <modifiers rebuild="true" commandeerable="true"/>
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="maxbuy" value="5"/>
+          </order>
+        </orders>
+        <basket basket="gases"/>
+        <category faction="initiative" tags="[stationminerliquid]" size="ship_m"/>
+        <quota galaxy="0" maxgalaxy="15"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false"/>
+        <environment buildatshipyard="true"/>
+        <ship>
+          <select faction="initiative" tags="[miner, liquid]" size="ship_m"/>
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true"/>
+        </ship>
+      </job>
+
+      <job id="initiative_stationminer_m_solid" name="{999840,614810}">
+        <modifiers rebuild="true" commandeerable="true"/>
+        <orders>
+          <order order="MiningRoutine" default="true">
+            <param name="maxbuy" value="5"/>
+          </order>
+        </orders>
+        <basket basket="minerals"/>
+        <category faction="initiative" tags="[stationminersolid]" size="ship_m"/>
+        <quota galaxy="0" maxgalaxy="15"/>
+        <location class="galaxy" macro="swi_galaxy_macro" faction="initiative" relation="self" comparison="exact" matchextension="false" />
+        <environment buildatshipyard="true"/>
+        <ship>
+          <select faction="initiative" tags="[miner, solid]" size="ship_m"/>
+          <loadout>
+            <level exact="1.0" />
+          </loadout>
+          <owner exact="initiative" overridenpc="true"/>
+        </ship>
+      </job>
+		
+	</add>
+
+</diff>

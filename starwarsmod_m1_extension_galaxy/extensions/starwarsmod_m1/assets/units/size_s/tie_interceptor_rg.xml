@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<diff>
+	<replace sel="//component[@name='tie_interceptor_rg']/connections/connection[@name='con_weapon_01']/@tags">component weapon small tie7 tie9 ms2 ms3 ms1 kx7 kx10 ix4 ix8 taim1 mz22</replace>
+	<replace sel="//component[@name='tie_interceptor_rg']/connections/connection[@name='con_weapon_02']/@tags">component weapon small tie7 tie9 ms2 ms3 ms1 kx7 kx10 ix4 ix8 taim1 mz22</replace>
+</diff>

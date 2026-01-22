@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="SWI_Galaxy_Extension_UI_Menus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+		<cue name="Start_GE_UI_Setup" instantiate="true">
+			<conditions>
+				<event_cue_signalled cue="md.Simple_Menu_Options.Reloaded"/>
+			</conditions>
+			<actions>
+				<!-- All cache values go here, as safety checks, add new ones as you see fit -->
+				<do_if value="not md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus?">
+					<set_value name="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus" exact="false"/>
+				</do_if>
+				<do_if value="not md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus?">
+					<set_value name="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus" exact="false"/>
+				</do_if>
+			
+				<signal_cue_instantly cue="md.Simple_Menu_API.Register_Options_Menu" param="table[
+						$id = 'swi_galaxy_extension_options_menu',
+						$columns = 8,
+						$title = {7112015, 1},
+						$onOpen = BuildOptionsMenu
+					]"/>
+				<cancel_cue cue="this"/>
+				
+			</actions>
+		</cue>
+		<cue name="BuildOptionsMenu" instantiate="true">
+			<conditions>
+				<event_cue_signalled/>
+			</conditions>
+			<actions>
+				<!-- Create UI header -->
+				<signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+				<signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[$col=1, $text={7112015, 2}]" comment="header"/>
+				
+				<!-- Create the actual checkboxes here -->
+				<!-- CSA from UDI -->
+				<signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+				<signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[$col=1, $text={7112015, 10}]" comment="header"/>
+				<signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+				<signal_cue_instantly cue="md.Simple_Menu_API.Make_Button" param="table[
+					$col = 1, 
+					$colSpan = 2,
+					$text = table[
+						$text   =  if (md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus? and md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus == true) then {1001,4825} else {1001,8942}, 
+						$color  =  if (md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus? and md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus == true) then 'Helper.color.green' else 'Helper.color.red',
+						$halign = 'center',
+					],
+					$mouseOverText = {7112015,10},
+					$onClick = ExecuteCSALicenceChange,
+					$onRightClick = ExecuteCSALicenceChange,
+					]"/>
+					
+					<!-- UDI from Kamino -->
+					<signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+					<signal_cue_instantly cue="md.Simple_Menu_API.Make_Text" param="table[$col=1, $text={7112015, 11}]" comment="header"/>
+					<signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"/>
+					<signal_cue_instantly cue="md.Simple_Menu_API.Make_Button" param="table[
+					$col = 1, 
+					$colSpan = 2,
+					$text = table[
+						$text   =  if (md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus? and md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus == true) then {1001,4825} else {1001,8942}, 
+						$color  =  if (md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus? and md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus == true) then 'Helper.color.green' else 'Helper.color.red',
+						$halign = 'center',
+					],
+					$mouseOverText = {7112015,11},
+					$onClick = ExecuteKaminoLicenceChange,
+					$onRightClick = ExecuteKaminoLicenceChange,
+					]"/>
+			</actions>
+		</cue>
+		
+		<!-- Unique callback event when CSA's button is used -->
+		<cue name="ExecuteCSALicenceChange" instantiate="true">
+			<conditions>
+				<event_cue_signalled/>
+			</conditions>
+			<actions>				
+				<!-- Weird method, but this'll do until I can come up with something else, UI stuff is weird -->
+				<do_if value="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus? and md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus == true">
+					<set_value name="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus" exact="false"/>
+				</do_if>
+				<do_else>
+					<set_value name="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$CSAStatus" exact="true"/>
+				</do_else>
+				
+				<signal_cue_instantly cue="md.SWI_Galaxy_Extension_UI_Events.Update_CSA_Licences"/>
+				<signal_cue_instantly cue="md.Simple_Menu_API.Refresh_Menu"/>
+			</actions>
+		</cue>
+		
+		<!-- Unique callback event when Kamino's button is used -->
+		<cue name="ExecuteKaminoLicenceChange" instantiate="true">
+			<conditions>
+				<event_cue_signalled/>
+			</conditions>
+			<actions>				
+				<!-- Weird method, but this'll do until I can come up with something else, UI stuff is weird -->
+				<do_if value="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus? and md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus == true">
+					<set_value name="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus" exact="false"/>
+				</do_if>
+				<do_else>
+					<set_value name="md.SWI_Galaxy_Extension_UI_Events.Config_Variables.$KaminoStatus" exact="true"/>
+				</do_else>
+				
+				<signal_cue_instantly cue="md.SWI_Galaxy_Extension_UI_Events.Update_Kamino_Licences"/>
+				<signal_cue_instantly cue="md.Simple_Menu_API.Refresh_Menu"/>
+			</actions>
+		</cue>
+	</cues>
+</mdscript>

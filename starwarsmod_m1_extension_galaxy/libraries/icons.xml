@@ -1,0 +1,10 @@
+<diff>
+	<add sel="/icons">
+		<!-- Factions -->
+		<icon name="icon_faction_partisans" texture="extensions\starwarsmod_m1_extension_galaxy\assets\fx\gui\textures\factions\faction_partisans.tga" height="256" width="256"></icon>
+		<icon name="icon_faction_rogueimperials" texture="extensions\starwarsmod_m1_extension_galaxy\assets\fx\gui\textures\factions\faction_rogueimperials.tga" height="256" width="256"></icon>
+		<icon name="icon_faction_scavengers" texture="extensions\starwarsmod_m1_extension_galaxy\assets\fx\gui\textures\factions\faction_scavengers.tga" height="256" width="256"></icon>
+		<icon name="icon_faction_zann" texture="extensions\starwarsmod_m1_extension_galaxy\assets\fx\gui\textures\factions\faction_zann.tga" height="256" width="256"></icon>
+		<icon name="icon_faction_remnant" texture="extensions\starwarsmod_m1_extension_galaxy\assets\fx\gui\textures\factions\faction_remnant.tga" height="256" width="256"></icon>
+	</add>
+</diff>

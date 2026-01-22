@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+    <add sel="//macros">
+		<!-- UR3 -> Wild Space 2 JG -->
+		<macro name="swi_gate_ur5_zone_clusterur3_sector001_macro" class="zone">
+			<component ref="standardzone" />
+			<connections>
+				<connection name="swi_gate_cur3_c_ur5connection" ref="gates">
+					<offset>
+						<position x="0" y="500" z="0" />
+						<rotation yaw="300" pitch="0" roll="0" />
+					</offset>
+					<macro ref="props_gates_anc_gate_macro" connection="space" />
+				</connection>
+			</connections>
+		</macro>
+		
+		<!-- Wild Space 2 -> UR3 JG -->
+		<macro name="swi_gate_ur3_zone_clusterur5_sector001_macro" class="zone">
+			<component ref="standardzone" />
+			<connections>
+				<connection name="swi_gate_cur5_cur3_connection" ref="gates">
+				<offset>
+					<position x="0" y="500" z="0" />
+					<rotation yaw="0" pitch="0" roll="0" />
+				</offset>
+				<macro ref="props_gates_anc_gate_macro" connection="space" />
+				</connection>
+			</connections>
+		</macro>
+	</add>
+</diff>

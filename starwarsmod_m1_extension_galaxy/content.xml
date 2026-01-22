@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="SWI_Extension_Initiative" name="SWI Galaxy Extension" description="Adds the Universal Defense Initiative faction to the Unknown Regions area that are meant to combat Xenon, Sith, and Pirate factions." author="Dhomie" version="100" date="2026-01-22" save="1" enabled="1">
+	<dependency id="SW Interworlds" name="Star Wars Interworlds" optional="false"/>
+	<dependency id="starwarsmod_cl_reborn" optional="false" name="SWI - Closed Loop Reborn"/>
+</content>

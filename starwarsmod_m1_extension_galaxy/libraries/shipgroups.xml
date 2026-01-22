@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+	<add sel="/groups">
+	<!-- UDI -->
+		<!-- Transports -->
+		<group name="initiative_trader_container_l">
+			<select macro="acclamator1_macro" weight="100"/>
+		</group>
+
+		<group name="initiative_trader_container_m">
+			<select macro="css1_macro" weight="95" />
+			<select macro="actioniv_macro" weight="5" />
+		</group>
+
+		<group name="initiative_trader_container_s">
+			<select macro="uwing_macro" weight="100"/>
+		</group>
+
+		<!-- Miners -->
+		<group name="initiative_miner_solid_l">
+			<select macro="aa9_solid_macro" weight="100"/>
+		</group>
+	  
+		<group name="initiative_miner_liquid_l">
+			<select macro="aa9_liquid_macro" weight="100"/>
+		</group>
+	  
+		<group name="initiative_miner_solid_m">
+			<select macro="gozanti_civ_miner_macro" weight="75"/>
+			<select macro="actioniv_solid_macro" weight="25"/>
+		</group>
+	  
+		<group name="initiative_miner_liquid_m">
+			<select macro="actioniv_gas_macro" weight="100"/>
+		</group>
+	  
+	  <!-- Combat ships -->
+		<!-- Small fighters/bombers -->
+		<group name="initiative_s_fighters">
+			<select macro="arc170_macro" weight="50" />
+			<select macro="laat_com_macro" weight="40" />
+			<select macro="r41_macro" weight="45" />
+            <select macro="tie_scimitar_macro" weight="30"/>
+			<select macro="tie_interceptor_rg_macro" weight="55"/>
+			<select macro="tie_fighter_van_macro" weight="65"/>
+			<select macro="tie_defender_macro" weight="35"/>
+			<select macro="tie_echelon_macro" weight="40" />
+			<select macro="tie_striker_macro" weight="45" />
+		</group>
+		
+		<!-- TIE Defender specifically for policing -->
+		<group name="initiative_s_fighters_police">
+			<select macro="tie_defender_macro" weight="100"/>
+		</group>
+		
+		<!-- Medium ships for all purposes -->
+		<group name="initiative_m_general">
+            <select macro="customs_corvette_macro" weight="35"/>
+			<select macro="raider_macro" weight="40"/>
+			<select macro="hammerhead_corvette_macro" weight="50"/>
+			<select macro="crusader_macro" weight="45"/>
+			<select macro="defender_corvette_macro" weight="55"/>
+		</group>
+		
+		<!-- Large ships in charge of task forces/fleets, these will be the flagships of individual fleets -->
+		<!-- Preferably Carriers/Expeditionaries due to S escorts -->
+		<group name="initiative_l_command">
+			<select macro="vsd2_macro" weight="35"/>
+			<select macro="genosian_cruiser_macro" weight="45"/>
+			<select macro="imp_cruiser_546_macro" weight="50"/>
+			<select macro="kontos_macro" weight="45"/>
+			<select macro="valor_02_macro" weight="45"/>
+			<select macro="proclamator_macro" weight="40"/>
+		</group>
+		
+		<!-- Large ships for all purposes -->
+		<!-- These get symbolic escorts, so any class is fine -->
+		<group name="initiative_l_general">
+			<select macro="vsd2_macro" weight="30"/>
+			<select macro="imp_cruiser_546_macro" weight="50"/>
+			<select macro="enforcer_macro" weight="40"/>
+			<select macro="valor_02_macro" weight="45"/>
+			<select macro="kontos_macro" weight="45"/>
+			<select macro="dreadnaught_alliance_macro" weight="50"/>
+			<select macro="acclamator2_macro" weight="45"/>
+			<select macro="imp_light_cruiser_macro" weight="60"/>
+			<select macro="neutronstar_macro" weight="55"/>
+			<select macro="praetorian_02_macro" weight="65"/>
+			<select macro="proclamator_macro" weight="45"/>
+			<select macro="genosian_cruiser_macro" weight="50"/>
+		</group>
+		
+		<!-- Large ships specifically for escorting -->
+		<!-- Preferably Destroyers/Frigates, or at least ships having combat prowess, due to little to no S escorts -->
+		<group name="initiative_l_escorts">
+			<select macro="imp_light_cruiser_macro" weight="55"/>
+			<select macro="praetorian_02_macro" weight="50"/>
+			<select macro="neutronstar_macro" weight="45"/>
+			<select macro="acclamator2_macro" weight="35"/>
+			<select macro="dreadnaught_alliance_macro" weight="40"/>
+			<select macro="enforcer_macro" weight="30"/>
+		</group>
+		
+		<!-- Extra Large ships for battleship purposes -->
+		<group name="initiative_xl_general">
+			<select macro="mc75_macro" weight="60"/>
+			<select macro="procursator_macro" weight="55"/>
+			<select macro="keldabe_macro" weight="45"/>
+			<select macro="mc80_macro" weight="50"/>
+		</group>
+		
+		<!-- Extra Large ships for carrier purposes -->
+		<group name="initiative_xl_carrier">
+			<select macro="venator_01_macro" weight="60"/>
+			<select macro="isd_1_macro" weight="40"/>
+		</group>
+		
+		<!-- Auxiliaries for fleet tender duties -->
+		<group name="initiative_xl_resupply">
+			<select macro="ship_gen_resupplier_01_macro" weight="60"/>
+			<select macro="mc80crain_macro" weight="40"/>
+		</group>
+	</add>
+</diff>

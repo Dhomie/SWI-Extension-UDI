@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Setup_SWI_Extension_Initiative" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+	<cues>
+		<!-- Will run once, either on gamestart or when a game is loaded where this DLC was not active before -->
+		<cue name="Setup" namespace="this" version="2">
+			<!-- Spawn UDI stations on a loaded save where this mod wasn't active before. -->
+			<!-- TODO: Revise intended core stations, 1 massive shipyard/wharf hybrid instead of small 2-2 of each might be better -->
+			<conditions>
+				<check_all>
+					<event_cue_signalled cue="md.Setup.Start"/>
+					<check_value value="player.galaxy.macro == macro.swi_galaxy_macro" comment="Not in demo galaxies" />
+				</check_all>
+			</conditions>
+
+			<actions>
+				<!-- Add Diplomacy data -->
+				<do_if value="not md.Diplomacy.Start.$DiplomacyFactionTable?">
+					<set_value name="md.Diplomacy.Start.$DiplomacyFactionTable" exact="table[]"/>
+				</do_if>
+				<!-- Add the diplomatic table entries for the DLC factions -->
+				<set_value name="md.Diplomacy.Start.$DiplomacyFactionTable.{faction.initiative}"  exact="table[$DiplomatAvailable = ['yes', tag.group_19],
+																											$EventCapable = 'yes',
+																											$InateAgentExperience = 'negotiation']"/>
+
+				<do_if value="not md.Diplomacy.Start.$DiplomaticBribesTable?">
+					<set_value name="md.Diplomacy.Start.$DiplomaticBribesTable" exact="table[]"/>
+				</do_if>
+
+				<append_list_elements name="md.Diplomacy.Start.$DiplomaticBribesTable.{ware.inv_spacedyepizza}" other="[faction.initiative]" create="true"/>
+				<append_list_elements name="md.Diplomacy.Start.$DiplomaticBribesTable.{ware.inv_microbrewdrink}" other="[faction.initiative]" create="true"/>
+				<append_list_elements name="md.Diplomacy.Start.$DiplomaticBribesTable.{ware.inv_infusedbeverage}" other="[faction.initiative]" create="true"/>
+				<append_list_elements name="md.Diplomacy.Start.$DiplomaticBribesTable.{ware.inv_harmonicresonator}" other="[faction.initiative]" create="true"/>
+				<append_list_elements name="md.Diplomacy.Start.$DiplomaticBribesTable.{ware.inv_nividiumjewel}" other="[faction.initiative]" create="true"/>
+				<append_list_elements name="md.Diplomacy.Start.$DiplomaticBribesTable.{ware.inv_rareartefact}" other="[faction.initiative]" create="true"/>
+				<append_list_elements name="md.Diplomacy.Start.$DiplomaticBribesTable.{ware.inv_xenotext}" other="[faction.initiative]" create="true"/>
+				
+				<!-- Add Agent(s), we invoke dark magic from "md/npc_agent.xml" -->
+				<signal_cue_instantly cue="md.NPC_Agent.EvaluateFactions" param="[faction.initiative]"/>
+			
+				<!-- Find Celesta, Kalee and UR1 -->
+				<find_sector name="$Celesta" macro="macro.swi_clustercelesta_sector001_macro" comment="UDI Core System"/>
+				<find_sector name="$Kalee" macro="macro.swi_clusterkalee_sector001_macro" comment="UDI Core System"/>
+				<find_sector name="$UnknownRegion2" macro="macro.swi_clusterur2_sector001_macro" comment="UDI Staging System"/>
+
+				<!-- Find the shipyard -->
+				<find_station name="$InitiativeHQ" space="$UnknownRegion2" godstationentry="'initiative_equipmentdock_01'" />
+
+				<!-- If we couldn't find it, begin spawning -->
+				<do_if value="not $InitiativeHQ">
+					
+					<!-- Celesta Shipyard -->
+					<run_actions ref="CreateInitiativeStation">
+						<param name="StationID" value="'initiative_shipyard_01'" />
+						<param name="Sector" value="$Celesta" />
+					</run_actions>
+					
+					<!-- Kalee Shipyard -->
+					<run_actions ref="CreateInitiativeStation">
+						<param name="StationID" value="'initiative_shipyard_02'" />
+						<param name="Sector" value="$Kalee" />
+					</run_actions>
+					
+					<!-- Unknown Region 2 Equipment Dock -->
+					<run_actions ref="CreateInitiativeStation">
+						<param name="StationID" value="'initiative_equipmentdock_01'" />
+						<param name="Sector" value="$UnknownRegion2" />
+					</run_actions>
+					
+					<!-- Celesta Wharf -->
+					<run_actions ref="CreateInitiativeStation">
+						<param name="StationID" value="'initiative_wharf_01'" />
+						<param name="Sector" value="$Celesta" />
+					</run_actions>
+					
+					<!-- Kalee Wharf -->
+					<run_actions ref="CreateInitiativeStation">
+						<param name="StationID" value="'initiative_wharf_02'" />
+						<param name="Sector" value="$Kalee" />
+					</run_actions>
+					
+					<!-- Scrap Outposts -->
+					<run_actions ref="CreateInitiativeStation">
+						<param name="StationID" value="'initiative_hullparts_plant_01'" />
+						<param name="Sector" value="$Celesta" />
+					</run_actions>
+					
+					<run_actions ref="CreateInitiativeStation">
+						<param name="StationID" value="'initiative_claytronics_plant_01'" />
+						<param name="Sector" value="$Kalee" />
+					</run_actions>
+					
+					<!-- Clean up the values -->
+					<remove_value name="$Celesta" />
+					<remove_value name="$Kalee" />
+					<remove_value name="$UnknownRegion2" />
+					<remove_value name="$InitiativeHQ" />
+				</do_if>
+			</actions>
+			
+			<!-- Patching template -->
+
+			<patch sinceversion="2">
+				<!-- Try adding Agent(s) AGAIN, we invoke dark magic from "md/npc_agent.xml" -->
+				<signal_cue_instantly cue="md.NPC_Agent.EvaluateFactions" param="[faction.initiative]"/>
+			</patch>
+		</cue>
+		
+		<!-- Run Start_Actions on a new game -->
+		<cue name="Start" namespace="this">
+			<actions>
+				<include_actions ref="Start_Actions"/>
+				<cancel_cue cue="Game_Loaded"/>
+			</actions>
+		</cue>
+		<!-- Run Start_Actions when loading a savegame with the mod enabled for the first time -->
+		<cue name="Game_Loaded" namespace="this">
+			<conditions>
+				<event_game_loaded/>
+			</conditions>
+			<actions>
+				<include_actions ref="Start_Actions"/>
+				<cancel_cue cue="Start"/>
+			</actions>
+		</cue>
+		<!-- Create data tables for the new factions -->
+		<library name="Start_Actions">
+			<actions>
+				<!-- Equipment and loadout data -->
+				<do_if value="not md.$EquipmentTable?">
+					<set_value name="md.$EquipmentTable" exact="table[]"/>
+				</do_if>
+				<get_ware_definition result="md.$EquipmentTable.{faction.initiative}" faction="faction.initiative" flags="equipment" />
+				
+				<!-- Faction data for HQ and representative tracking -->
+				<do_if value="not md.$FactionData?">
+					<set_value name="md.$FactionData" exact="table[]"/>
+				</do_if>
+				<do_if value="not md.$FactionData.{faction.initiative}?">
+					<set_value name="md.$FactionData.{faction.initiative}" exact="table[]"/>
+				</do_if>
+			</actions>
+		</library>
+		
+		<!-- Library function for easy spawning of stations -->
+		<library name="CreateInitiativeStation" purpose="run_actions">
+			<params>
+				<param name="StationID" />
+				<param name="Sector" />
+			</params>
+			<actions>
+				<!-- Find the station, and spawn it if we couldn't do so -->
+				<find_station name="$Station" godstationentry="$StationID" space="$Sector" required="true"/>
+				<do_if value="not $Station">
+					<create_god_station name="$Station" id="$StationID"/>
+				</do_if>
+			</actions>
+			
+			<!-- Clean up the values -->
+			<remove_value name="$Station" />
+		</library>
+	</cues>
+</mdscript>

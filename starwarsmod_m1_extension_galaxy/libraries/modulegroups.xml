@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/groups">
+
+		<!-- UDI Habitation Modules -->
+		<group name="hab_initiative">
+			<select macro="hab_imp_l_01_macro" />
+			<select macro="hab_imp_m_01_macro" />
+			<select macro="hab_imp_s_01_macro" />
+			<select macro="hab_nrl_xl_macro" />
+		</group>
+		
+		<!-- UDI Defense Modules -->
+		<group name="defence_initiative">
+			<select macro="defence_ter_disc_01_macro" />
+			<select macro="defence_ter_tube_01_macro" />
+		</group>
+	</add>
+</diff>

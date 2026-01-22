@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff name="FactionLogic">
+	<add sel="//cue[@name='FactionLogicManagers']/cues">
+		<cue name="Setup_SWI_Initiative_Faction">
+			<actions>
+				<set_value name="md.$FactionData.{faction.initiative}" exact="table[]" />
+			</actions>
+		</cue>
+
+		<cue name="InitiativeFactionLogic" comment="">
+			<cues>
+				<cue name="InitiativeFactionLogic_Manager" ref="Manager">
+					<param name="Faction" value="faction.initiative" />
+					<param name="BaseAggressionLevel" value="moodlevel.high" />
+					<param name="BaseAvariceLevel" value="moodlevel.normal" />
+					<param name="BaseLawfulness" value="0.8" />
+					<param name="ExpeditionEnemies" value="[faction.sith, faction.xenon]" />
+					<param name="PreferredHQSpaceMacro" value="macro.swi_clusterur2_sector001_macro" comment="" />
+					<param name="PreferredHQTypes" value="['equipmentdock', 'shipbuilding', 'defensestation', 'any']" />
+					<param name="SatelliteNetworkGoal" value="1" />
+					<param name="LasertowerNetworkGoal" value="0" />
+					<param name="MinefieldGoalPerSector" value="0" comment="[MGPS * Sectors, 12].min is the maximum amount of Minefields for this faction" />
+					<param name="DebugChance" value="0" />
+					<param name="DebugChance2" value="0" />
+				</cue>
+			</cues>
+		</cue>
+
+	</add>
+</diff>
